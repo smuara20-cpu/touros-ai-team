@@ -1,0 +1,14 @@
+.touros-vhq-overlay{color:#eaf0ff;font:13px/1.45 Inter,system-ui,sans-serif;display:grid;gap:12px;max-width:440px}
+.touros-vhq-status,.touros-notification-center,.touros-agent-panel{background:rgba(11,31,80,.94);border:1px solid rgba(214,166,43,.28);border-radius:14px;padding:14px;box-shadow:0 12px 32px #07132d55}
+.touros-vhq-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.touros-vhq-status span{color:#e7c987}.touros-vhq-status small{margin-left:auto;color:#aebbd8}
+.touros-vhq-agent-list{display:grid;gap:7px}
+.touros-agent-bubble{display:flex;align-items:center;gap:10px;text-align:left;width:100%;border:1px solid #ffffff20;border-radius:12px;background:#143890eF;color:#fff;padding:9px 12px;cursor:pointer}
+.touros-agent-bubble:hover,.touros-agent-bubble:focus-visible{border-color:#e7c987;outline:none}
+.touros-status-dot{width:9px;height:9px;border-radius:50%;background:#9aa8c2;flex:none}.is-working{background:#4ade80}.is-waiting{background:#facc15}.is-review{background:#60a5fa}.is-blocked{background:#fb7185}.is-completed{background:#a78bfa}
+.touros-agent-bubble__identity{display:grid;min-width:0;flex:1}.touros-agent-bubble__identity small{color:#c6d3ef;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.touros-agent-bubble__progress{font-variant-numeric:tabular-nums;color:#e7c987}
+.touros-agent-panel header,.touros-notification-center header{display:flex;justify-content:space-between;align-items:center;gap:10px}.touros-agent-panel header div{display:grid}.touros-agent-panel header small{color:#b8c7e7}.touros-agent-panel header button{background:transparent;color:white;border:0;font-size:24px;cursor:pointer}
+.touros-agent-panel dl{display:grid;gap:8px}.touros-agent-panel dl div{display:grid;grid-template-columns:110px 1fr;gap:8px}.touros-agent-panel dt{color:#aebbd8}.touros-agent-panel dd{margin:0;overflow-wrap:anywhere}
+.touros-progress{height:6px;background:#ffffff20;border-radius:9px;overflow:hidden}.touros-progress span{display:block;height:100%;background:#d6a62b}
+.touros-panel-note,.touros-vhq-disclaimer{color:#e7c987;font-size:11px}
+.touros-notification-center nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.touros-notification-center nav button{border:1px solid #ffffff25;border-radius:20px;background:transparent;color:#dce6ff;padding:5px 9px;cursor:pointer}.touros-notification-center nav button[aria-pressed=true]{background:#2453a6}
+.touros-notification-center ol{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-height:260px;overflow:auto}.touros-notification-center li{display:grid;gap:2px;padding:8px;border-bottom:1px solid #ffffff18}.touros-notification-center li span,.touros-notification-center li small{color:#c1cde5}

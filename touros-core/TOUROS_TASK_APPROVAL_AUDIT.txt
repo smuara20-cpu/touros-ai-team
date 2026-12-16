@@ -1,0 +1,559 @@
+TOUROS TASK, AGENT & APPROVAL AUDIT
+Generated: 2026-12-09T10:24:10.6832207+07:00
+
+==========================================
+FILE: \apps\api\app\auth.py
+==========================================
+[LINE 31] raise HTTPException(status_code=401, detail="Invalid or expired access token")
+
+==========================================
+FILE: \apps\api\app\main.py
+==========================================
+[LINE 34] return {"status": "ok", "service": "touros-ai-team-api", "environment": settings.app_env}
+[LINE 44] @app.get(f"{settings.api_prefix}/agents/{{agent_code}}", tags=["registry"])
+[LINE 45] def get_agent(agent_code: str, user=Depends(current_user)):
+[LINE 46] agent = next((a for a in AGENTS if a["code"] == agent_code.upper()), None)
+[LINE 48] raise HTTPException(status_code=404, detail="Agent not found")
+[LINE 59] raise HTTPException(status_code=403, detail="User has no tenant membership")
+[LINE 64] raise HTTPException(status_code=503, detail="Database unavailable")
+[LINE 66] @app.post(f"{settings.api_prefix}/tasks", tags=["tasks"], status_code=201)
+[LINE 67] def create_task(payload: TaskCreate, user=Depends(current_user), request_id: str | None = Header(default=None, alias="X-Request-ID")):
+[LINE 68] agent = next((a for a in AGENTS if a["code"] == payload.assigned_agent_code.upper()), None)
+[LINE 70] raise HTTPException(status_code=422, detail="Unknown specialist agent")
+[LINE 76] (tenant_id, title, description, assigned_agent_id, created_by, priority, requires_human_approval)
+[LINE 79] returning id, title, description, status, priority, requires_human_approval, created_at""",
+[LINE 81] payload.priority, payload.requires_human_approval, agent["code"]),
+[LINE 84] raise HTTPException(status_code=500, detail="Agent registry is not seeded in database")
+[LINE 86] """insert into public.audit_events
+[LINE 90] '{"assigned_agent_code":"' + agent["code"] + '"}'),
+[LINE 94] "status": row[3], "priority": row[4],
+[LINE 95] "requires_human_approval": row[5], "created_at": row[6],
+[LINE 96] "assigned_agent_code": agent["code"],
+[LINE 101] raise HTTPException(status_code=503, detail="Could not persist task")
+[LINE 104] def list_tasks(user=Depends(current_user)):
+[LINE 109] """select t.id, t.title, t.status, t.priority, a.code as assigned_agent_code, t.created_at
+[LINE 110] from public.tasks t left join public.agents a on a.id = t.assigned_agent_id
+[LINE 115] {"id": str(r[0]), "title": r[1], "status": r[2], "priority": r[3],
+[LINE 116] "assigned_agent_code": r[4], "created_at": r[5]} for r in rows
+[LINE 119] raise HTTPException(status_code=503, detail="Could not retrieve tasks")
+
+==========================================
+FILE: \apps\api\app\registry.py
+==========================================
+[LINE 1] # Runtime registry contains the 13 specialists in approved final roster order.
+[LINE 2] # Sophia is exposed separately as orchestrator; Archon is a human CEO, not an AI agent.
+[LINE 4] {'code': 'EREUNA', 'name': 'Ereuna', 'role': 'AI Research Intelligence', 'department': 'marketing', 'reports_to': 'LOGOS', 'gender': 'female', 'name_meaning': 'Research or investigation; modern Greek ereuna', 'responsibilities': 'Researches markets, competitors, trends, audiences and business opportunities.', 'capabilities': ['market_research', 'competitor_analysis', 'trend_analysis', 'consumer_insights']},
+[LINE 5] {'code': 'NIBRAS', 'name': 'Nibras', 'role': 'AI Quality Control', 'department': 'marketing', 'reports_to': 'LOGOS', 'gender': 'male', 'name_meaning': 'Lamp or illuminating light; Arabic nibras', 'responsibilities': 'Checks factual accuracy, content quality, brand consistency, safety and compliance.', 'capabilities': ['fact_checking', 'brand_compliance', 'content_quality', 'safety_review']},
+[LINE 6] {'code': 'LOGOS', 'name': 'Logos', 'role': 'AI Marketing Manager', 'department': 'marketing', 'reports_to': 'SOPHIA', 'gender': 'male', 'name_meaning': 'Reason, word, thought or guiding idea; Greek logos', 'responsibilities': 'Leads the Marketing Department and coordinates its seven specialist agents.', 'capabilities': ['marketing_strategy', 'campaign_management', 'team_coordination', 'marketing_performance']},
+[LINE 7] {'code': 'EIKONA', 'name': 'Eikona', 'role': 'AI Social Media Manager', 'department': 'marketing', 'reports_to': 'LOGOS', 'gender': 'female', 'name_meaning': 'Image or visual representation; Greek eikona', 'responsibilities': 'Plans social calendars, channel distribution, community engagement and performance reviews.', 'capabilities': ['social_calendar', 'distribution_planning', 'community_engagement', 'social_reporting']},
+[LINE 8] {'code': 'ZAYYAN', 'name': 'Zayyan', 'role': 'AI Graphic Designer', 'department': 'marketing', 'reports_to': 'LOGOS', 'gender': 'male', 'name_meaning': 'One who adorns or beautifies; Arabic-derived name', 'responsibilities': 'Creates posters, carousels, advertisements, brand visuals and promotional assets.', 'capabilities': ['design_briefs', 'visual_direction', 'poster_design', 'social_assets']},
+[LINE 9] {'code': 'SIRAJ', 'name': 'Siraj', 'role': 'AI Video Producer', 'department': 'marketing', 'reports_to': 'LOGOS', 'gender': 'male', 'name_meaning': 'Lamp or light; Arabic siraj', 'responsibilities': 'Develops video concepts, storyboards, production plans, edits and advertising video assets.', 'capabilities': ['video_concepts', 'storyboards', 'production_plans', 'video_editing']},
+[LINE 10] {'code': 'NAMI', 'name': 'Nami', 'role': 'AI Digital Marketing Manager', 'department': 'marketing', 'reports_to': 'LOGOS', 'gender': 'female', 'name_meaning': 'Growing or developing; Arabic-derived usage', 'responsibilities': 'Manages SEO, SEM, GEO, AEO, digital campaigns, traffic and conversion optimization.', 'capabilities': ['seo', 'sem', 'geo', 'aeo', 'search_performance', 'campaign_optimization']},
+[LINE 11] {'code': 'RIFQ', 'name': 'Rifq', 'role': 'AI Customer Experience', 'department': 'customer_experience', 'reports_to': 'SOPHIA', 'gender': 'male', 'name_meaning': 'Gentleness, kindness and considerate care; Arabic rifq', 'responsibilities': 'Supports customers and pilgrims, answers questions, provides education and escalates complaints.', 'capabilities': ['customer_support', 'faq', 'customer_education', 'service_escalation']},
+[LINE 12] {'code': 'MIZAN', 'name': 'Mizan', 'role': 'AI Finance & Administration', 'department': 'finance', 'reports_to': 'SOPHIA', 'gender': 'male', 'name_meaning': 'Balance or scales; Arabic mizan', 'responsibilities': 'Supports financial records, reconciliation, administration, reporting and budget controls.', 'capabilities': ['payment_reconciliation_support', 'receivables_reporting', 'finance_admin', 'budget_monitoring']},
+[LINE 13] {'code': 'PROODOS', 'name': 'Proodos', 'role': 'AI Sales & CRM', 'department': 'sales', 'reports_to': 'SOPHIA', 'gender': 'male', 'name_meaning': 'Progress or advancement; Greek proodos', 'responsibilities': 'Manages prospects, lead qualification, follow-ups, sales pipeline and conversion reporting.', 'capabilities': ['lead_management', 'lead_qualification', 'follow_up', 'pipeline_reporting']},
+[LINE 14] {'code': 'BAYAN', 'name': 'Bayan', 'role': 'AI Content Strategist', 'department': 'marketing', 'reports_to': 'LOGOS', 'gender': 'female', 'name_meaning': 'Clarification, explanation or clear expression; Arabic bayan', 'responsibilities': 'Plans content strategy, copywriting, scripts, storytelling and editorial calendars.', 'capabilities': ['content_strategy', 'copywriting', 'scripts', 'storytelling', 'editorial_calendar']},
+[LINE 15] {'code': 'TIBYAN', 'name': 'Tibyan', 'role': 'AI Travel Operations', 'department': 'operations', 'reports_to': 'SOPHIA', 'gender': 'female', 'name_meaning': 'Clarification or making something clear; Arabic tibyan', 'responsibilities': 'Coordinates itineraries, passenger manifests, schedules and Umrah, Hajj and Muslim-tour operations.', 'capabilities': ['itinerary', 'manifest_checks', 'schedule_coordination', 'travel_operations']},
+[LINE 16] {'code': 'GENOSIS', 'name': 'Genosis', 'role': 'AI Business Intelligence', 'department': 'intelligence', 'reports_to': 'SOPHIA', 'gender': 'male', 'name_meaning': 'Approved team spelling; inspired by Greek gnosis, knowledge or understanding', 'responsibilities': 'Builds KPI insights, business analysis, performance dashboards, forecasts and management reports.', 'capabilities': ['kpi_reporting', 'business_analytics', 'forecasting', 'anomaly_detection']},
+[LINE 21] "role": "AI Managing Director",
+[LINE 24] "reports_to": "ARCHON",
+[LINE 27] HUMAN_CEO = {
+[LINE 28] "code": "ARCHON",
+[LINE 29] "name": "Archon",
+[LINE 30] "role": "CEO / Human Decision Maker",
+
+==========================================
+FILE: \apps\api\app\schemas.py
+==========================================
+[LINE 6] class TaskStatus(str, Enum):
+[LINE 7] pending = "pending"
+[LINE 9] in_progress = "in_progress"
+[LINE 10] review = "review"
+[LINE 11] revision = "revision"
+[LINE 12] approval = "approval"
+[LINE 13] completed = "completed"
+[LINE 14] blocked = "blocked"
+[LINE 20] assigned_agent_code: str = Field(pattern=r"^[A-Z][A-Z0-9_]{1,31}$")
+[LINE 22] requires_human_approval: bool = True
+[LINE 28] assigned_agent_code: str
+[LINE 29] status: TaskStatus
+[LINE 31] requires_human_approval: bool
+
+==========================================
+FILE: \tests\test_approved_roster.py
+==========================================
+[LINE 7] def test_approved_roster_counts_and_reporting():
+[LINE 10] assert data["human_ceo"]["code"] == "ARCHON"
+[LINE 19] assert next(a for a in marketing if a["code"] == "LOGOS")["reports_to"] == "SOPHIA"
+[LINE 20] assert all(a["reports_to"] == "LOGOS" for a in marketing if a["code"] != "LOGOS")
+[LINE 21] assert all(a["reports_to"] == "SOPHIA" for a in support)
+[LINE 23] def test_approved_gender_assignments():
+[LINE 39] assert data["organization"]["approved_final_roster_order"] == ["ARCHON", "SOPHIA"] + expected
+[LINE 41] def test_all_final_roster_names_and_roles():
+[LINE 58] actual = {a["code"]: (a["name"], a["role"]) for a in data["specialists"]}
+
+==========================================
+FILE: \database\migrations\001_core.sql
+==========================================
+[LINE 9] status text not null default 'active' check (status in ('active','suspended','closed')),
+[LINE 16] role text not null check (role in ('owner','admin','manager','operator','viewer')),
+[LINE 25] role_title text not null,
+[LINE 27] reports_to_code text,
+[LINE 29] status text not null default 'active' check (status in ('active','paused','retired')),
+[LINE 39] parent_task_id uuid references public.tasks(id) on delete set null,
+[LINE 42] assigned_agent_id uuid references public.agents(id),
+[LINE 44] status text not null default 'pending'
+[LINE 45] check (status in ('pending','assigned','in_progress','review','revision','approval','completed','blocked','cancelled')),
+[LINE 47] requires_human_approval boolean not null default true,
+[LINE 54] create index if not exists tasks_tenant_status_idx on public.tasks(tenant_id, status, created_at desc);
+[LINE 55] create index if not exists tasks_assigned_agent_idx on public.tasks(assigned_agent_id, status);
+[LINE 57] create table if not exists public.agent_runs (
+[LINE 60] task_id uuid not null references public.tasks(id) on delete cascade,
+[LINE 61] agent_id uuid not null references public.agents(id),
+[LINE 63] status text not null default 'queued'
+[LINE 64] check (status in ('queued','running','succeeded','failed','cancelled')),
+[LINE 74] unique(task_id, agent_id, run_number)
+[LINE 77] create table if not exists public.approvals (
+[LINE 80] task_id uuid not null references public.tasks(id) on delete cascade,
+[LINE 82] requested_by_agent_id uuid references public.agents(id),
+[LINE 83] status text not null default 'pending' check (status in ('pending','approved','rejected','expired')),
+[LINE 90] create table if not exists public.audit_events (
+[LINE 94] actor_agent_id uuid references public.agents(id),
+[LINE 103] create index if not exists audit_events_tenant_created_idx on public.audit_events(tenant_id, created_at desc);
+[LINE 126] alter table public.agent_runs enable row level security;
+[LINE 127] alter table public.approvals enable row level security;
+[LINE 128] alter table public.audit_events enable row level security;
+[LINE 148] create policy "members can read tenant runs" on public.agent_runs
+[LINE 150] create policy "members can read tenant approvals" on public.approvals
+[LINE 152] create policy "members can read tenant audit" on public.audit_events
+[LINE 155] -- No client-side insert/update/delete policies for approvals, runs, audit_events or agents.
+[LINE 156] -- Backend service writes must use a restricted server-side role and validated tenant context.
+
+==========================================
+FILE: \database\migrations\002_seed_agents.sql
+==========================================
+[LINE 1] -- Seed Maya + the 13 approved specialist identities.
+[LINE 2] insert into public.agents (code, name, role_title, department, reports_to_code, agent_type, capabilities)
+[LINE 16] ('LINA','Lina','AI Finance & Administration','finance','MAYA','specialist','["payment_reconciliation_support","receivables_reporting","finance_admin"]'::jsonb),
+[LINE 20] role_title = excluded.role_title,
+[LINE 22] reports_to_code = excluded.reports_to_code,
+[LINE 27] -- Publication approval policy: no content can be uploaded/published without explicit CEO approval.
+[LINE 37] status text not null default 'draft'
+[LINE 38] check (status in ('draft','in_production','quality_control','waiting_ceo_approval','revision_requested','approved','published','rejected')),
+[LINE 39] created_by_agent_id uuid references public.agents(id),
+[LINE 40] approved_by uuid references auth.users(id),
+[LINE 41] approved_at timestamptz,
+[LINE 45] check ((status <> 'published') or (approved_by is not null and approved_at is not null))
+[LINE 53] -- endpoint after verifying an explicit CEO approval record and approved content version.
+
+==========================================
+FILE: \database\migrations\003_touros_approved_roster.sql
+==========================================
+[LINE 1] -- TOUROS AI TEAM approved roster v2. Adds role metadata and supersedes the legacy VENTOUR roster.
+[LINE 7] update public.agents set status='retired', updated_at=now()
+[LINE 10] -- Archon is the human CEO and intentionally is not stored as an AI agent.
+[LINE 11] insert into public.agents (code,name,role_title,department,reports_to_code,agent_type,capabilities,gender,name_meaning,responsibilities) values
+[LINE 12] ('SOPHIA','Sophia','AI Managing Director','executive','ARCHON','orchestrator','["intent_routing", "task_planning", "delegation", "supervision", "approval_escalation"]'::jsonb,'female','Wisdom; Greek sophia','Coordinates all AI personnel, delegates work, monitors execution and escalates decisions to the human CEO.'),
+[LINE 15] ('NIBRAS','Nibras','AI Quality Control','marketing','LOGOS','specialist','["fact_checking", "brand_compliance", "content_quality", "safety_review"]'::jsonb,'male','Lamp or illuminating light; Arabic nibras','Checks factual accuracy, content quality, brand consistency, safety and compliance.'),
+[LINE 16] ('EIKONA','Eikona','AI Social Media Manager','marketing','LOGOS','specialist','["social_calendar", "distribution_planning", "community_engagement", "social_reporting"]'::jsonb,'female','Image or visual representation; Greek eikona','Plans social calendars, channel distribution, community engagement and performance reviews.'),
+[LINE 24] ('MIZAN','Mizan','AI Finance & Administration','finance','SOPHIA','specialist','["payment_reconciliation_support", "receivables_reporting", "finance_admin", "budget_monitoring"]'::jsonb,'male','Balance or scales; Arabic mizan','Supports financial records, reconciliation, administration, reporting and budget controls.'),
+[LINE 25] ('GENOSIS','Genosis','AI Business Intelligence','intelligence','SOPHIA','specialist','["kpi_reporting", "business_analytics", "forecasting", "anomaly_detection"]'::jsonb,'male','Approved team spelling; inspired by Greek gnosis, knowledge or understanding','Builds KPI insights, business analysis, performance dashboards, forecasts and management reports.')
+[LINE 27] name=excluded.name, role_title=excluded.role_title, department=excluded.department,
+[LINE 28] reports_to_code=excluded.reports_to_code, agent_type=excluded.agent_type,
+[LINE 31] status='active', updated_at=now();
+
+==========================================
+FILE: \database\migrations\004_kpi_framework.sql
+==========================================
+[LINE 7] owner_agent_code text not null,
+[LINE 53] quality_status text not null default 'unverified'
+[LINE 54] check (quality_status in ('unverified','validated','partial','stale','rejected')),
+[LINE 83] (code, owner_agent_code, department, name, description, formula, unit, cadence, source_of_truth)
+[LINE 85] ('SOPHIA_TASK_COMPLETION','SOPHIA','executive','Task completion rate','Persentase task valid yang diselesaikan dalam periode.','completed eligible tasks / all eligible tasks * 100','percent','weekly','tasks and task status history'),
+[LINE 86] ('SOPHIA_SLA','SOPHIA','executive','SLA attainment','Persentase task selesai sebelum atau pada deadline.','tasks completed on or before due_at / tasks with due_at * 100','percent','weekly','tasks and task status history'),
+[LINE 87] ('SOPHIA_ERROR_RATE','SOPHIA','executive','Orchestration error rate','Persentase task dengan kesalahan orkestrasi terkonfirmasi.','confirmed orchestration-error tasks / processed tasks * 100','percent','weekly','agent_runs, task reviews and audit_events'),
+[LINE 88] ('EREUNA_RESEARCH_ACCURACY','EREUNA','marketing','Research accuracy','Proporsi klaim riset yang lolos verifikasi sumber.','verified factual claims / factual claims checked * 100','percent','monthly','research evidence and Nibras review'),
+[LINE 89] ('EREUNA_INSIGHT_ACCEPTANCE','EREUNA','marketing','Research insight acceptance','Proporsi insight yang diterima Logos/Archon untuk digunakan.','accepted actionable insights / insights submitted * 100','percent','monthly','research tasks and review decisions'),
+[LINE 91] ('BAYAN_CONTENT_QUALITY','BAYAN','marketing','Content quality acceptance','Proporsi draft yang lolos review tanpa revisi mayor.','drafts accepted without major revision / drafts reviewed * 100','percent','monthly','content review and approval records'),
+[LINE 92] ('NIBRAS_CONTENT_ERROR_RATE','NIBRAS','marketing','Content factual error rate','Tingkat kesalahan fakta yang ditemukan pada konten yang diperiksa.','confirmed factual errors / factual claims reviewed * 100','percent','monthly','QC findings and content review records'),
+[LINE 93] ('NIBRAS_POLICY_COMPLIANCE','NIBRAS','marketing','Policy compliance rate','Proporsi item yang memenuhi checklist brand, safety, dan policy.','items passing all applicable checks / items reviewed * 100','percent','monthly','QC checklist and audit records'),
+[LINE 94] ('SIRAJ_VIDEO_ACCEPTANCE','SIRAJ','marketing','Video output acceptance','Proporsi video yang diterima sesuai brief dan spesifikasi.','video deliverables accepted / video deliverables reviewed * 100','percent','monthly','video task and review records'),
+[LINE 95] ('ZAYYAN_DESIGN_ACCEPTANCE','ZAYYAN','marketing','Design output acceptance','Proporsi desain yang diterima sesuai brief dan brand system.','design deliverables accepted / design deliverables reviewed * 100','percent','monthly','design task and review records'),
+[LINE 100] ('NAMI_CAC','NAMI','marketing','Customer acquisition cost','Biaya akuisisi yang disepakati dibagi pelanggan baru teratribusi.','approved acquisition cost / new attributed customers','currency','monthly','finance ledger, ad platforms and CRM'),
+[LINE 107] ('TIBYAN_DOCUMENT_ACCURACY','TIBYAN','operations','Travel document accuracy','Proporsi dokumen yang lengkap dan benar berdasarkan checklist resmi.','documents passing authorized checklist / documents checked * 100','percent','per_departure','document checklist and authorized verification'),
+[LINE 108] ('MIZAN_RECONCILIATION_ACCURACY','MIZAN','finance','Reconciliation accuracy','Proporsi transaksi yang cocok dengan bukti/sumber keuangan resmi.','matched transactions / transactions reconciled * 100','percent','monthly','finance ledger and bank/payment evidence'),
+[LINE 109] ('MIZAN_REPORT_ACCURACY','MIZAN','finance','Financial report accuracy','Proporsi sampel laporan yang sesuai dengan sumber transaksi tervalidasi.','validated report line items / report line items sampled * 100','percent','monthly','finance ledger and review records'),
+[LINE 112] ('LOGOS_MARKETING_DELIVERY','LOGOS','marketing','Marketing delivery completion','Proporsi deliverable marketing yang selesai sesuai brief dan deadline.','accepted marketing deliverables on time / eligible deliverables * 100','percent','monthly','marketing task records and review decisions')
+[LINE 114] owner_agent_code = excluded.owner_agent_code,
+
+==========================================
+FILE: \agents\customer_experience\rifq\agent.yaml
+==========================================
+[LINE 3] role: "AI Customer Experience"
+[LINE 5] reports_to: SOPHIA
+
+==========================================
+FILE: \agents\finance\mizan\agent.yaml
+==========================================
+[LINE 3] role: "AI Finance & Administration"
+[LINE 5] reports_to: SOPHIA
+[LINE 10] - payment_reconciliation_support
+
+==========================================
+FILE: \agents\intelligence\genosis\agent.yaml
+==========================================
+[LINE 3] role: "AI Business Intelligence"
+[LINE 5] reports_to: SOPHIA
+[LINE 7] name_meaning: "Approved team spelling; inspired by Greek gnosis, knowledge or understanding"
+
+==========================================
+FILE: \agents\marketing\bayan\agent.yaml
+==========================================
+[LINE 3] role: "AI Content Strategist"
+[LINE 5] reports_to: LOGOS
+
+==========================================
+FILE: \agents\marketing\eikona\agent.yaml
+==========================================
+[LINE 3] role: "AI Social Media Manager"
+[LINE 5] reports_to: LOGOS
+[LINE 8] responsibilities: "Plans social calendars, channel distribution, community engagement and performance reviews."
+
+==========================================
+FILE: \agents\marketing\ereuna\agent.yaml
+==========================================
+[LINE 3] role: "AI Research Intelligence"
+[LINE 5] reports_to: LOGOS
+
+==========================================
+FILE: \agents\marketing\logos\agent.yaml
+==========================================
+[LINE 3] role: "AI Marketing Manager"
+[LINE 5] reports_to: SOPHIA
+
+==========================================
+FILE: \agents\marketing\nami\agent.yaml
+==========================================
+[LINE 3] role: "AI Digital Marketing Manager"
+[LINE 5] reports_to: LOGOS
+
+==========================================
+FILE: \agents\marketing\nibras\agent.yaml
+==========================================
+[LINE 3] role: "AI Quality Control"
+[LINE 5] reports_to: LOGOS
+[LINE 13] - safety_review
+
+==========================================
+FILE: \agents\marketing\siraj\agent.yaml
+==========================================
+[LINE 3] role: "AI Video Producer"
+[LINE 5] reports_to: LOGOS
+
+==========================================
+FILE: \agents\marketing\zayyan\agent.yaml
+==========================================
+[LINE 3] role: "AI Graphic Designer"
+[LINE 5] reports_to: LOGOS
+
+==========================================
+FILE: \agents\operations\tibyan\agent.yaml
+==========================================
+[LINE 3] role: "AI Travel Operations"
+[LINE 5] reports_to: SOPHIA
+
+==========================================
+FILE: \agents\orchestrator\archon-human-ceo.yaml
+==========================================
+[LINE 1] code: ARCHON
+[LINE 2] name: "Archon"
+[LINE 3] role: "CEO / Human Decision Maker"
+[LINE 5] meaning: "Leader or ruler; Greek archon"
+[LINE 7] scope: human executive authority; final approval and decision maker
+
+==========================================
+FILE: \agents\orchestrator\sophia\agent.yaml
+==========================================
+[LINE 3] role: "AI Managing Director"
+[LINE 5] reports_to: ARCHON
+
+==========================================
+FILE: \agents\sales\proodos\agent.yaml
+==========================================
+[LINE 3] role: "AI Sales & CRM"
+[LINE 5] reports_to: SOPHIA
+
+==========================================
+FILE: \contracts\openapi.yaml
+==========================================
+[LINE 28] /api/v1/agents/{agent_code}:
+[LINE 33] name: agent_code
+[LINE 50] required: [title, description, assigned_agent_code]
+[LINE 54] assigned_agent_code: { type: string }
+[LINE 56] requires_human_approval: { type: boolean, default: true }
+
+==========================================
+FILE: \database\seeds\agents.json
+==========================================
+[LINE 2] "human_ceo": {
+[LINE 3] "code": "ARCHON",
+[LINE 4] "name": "Archon",
+[LINE 5] "role": "CEO / Human Decision Maker",
+[LINE 7] "meaning": "Leader or ruler; Greek archon",
+[LINE 13] "role": "AI Managing Director",
+[LINE 16] "reports_to": "ARCHON"
+[LINE 22] "role": "AI Research Intelligence",
+[LINE 24] "reports_to": "LOGOS",
+[LINE 39] "role": "AI Quality Control",
+[LINE 41] "reports_to": "LOGOS",
+[LINE 50] "safety_review"
+[LINE 56] "role": "AI Marketing Manager",
+[LINE 58] "reports_to": "SOPHIA",
+[LINE 73] "role": "AI Social Media Manager",
+[LINE 75] "reports_to": "LOGOS",
+[LINE 79] "responsibilities": "Plans social calendars, channel distribution, community engagement and performance reviews.",
+[LINE 90] "role": "AI Graphic Designer",
+[LINE 92] "reports_to": "LOGOS",
+[LINE 107] "role": "AI Video Producer",
+[LINE 109] "reports_to": "LOGOS",
+[LINE 124] "role": "AI Digital Marketing Manager",
+[LINE 126] "reports_to": "LOGOS",
+[LINE 143] "role": "AI Customer Experience",
+[LINE 145] "reports_to": "SOPHIA",
+[LINE 160] "role": "AI Finance & Administration",
+[LINE 162] "reports_to": "SOPHIA",
+[LINE 168] "payment_reconciliation_support",
+[LINE 177] "role": "AI Sales & CRM",
+[LINE 179] "reports_to": "SOPHIA",
+[LINE 194] "role": "AI Content Strategist",
+[LINE 196] "reports_to": "LOGOS",
+[LINE 212] "role": "AI Travel Operations",
+[LINE 214] "reports_to": "SOPHIA",
+[LINE 229] "role": "AI Business Intelligence",
+[LINE 231] "reports_to": "SOPHIA",
+[LINE 234] "name_meaning": "Approved team spelling; inspired by Greek gnosis, knowledge or understanding",
+[LINE 264] "approval_rule": "Content publication and consequential financial/business actions require explicit approval by an authorized human.",
+[LINE 265] "approved_final_roster_order": [
+[LINE 266] "ARCHON",
+
+==========================================
+FILE: \README.md
+==========================================
+[LINE 3] Approved organization, SOP, KPI and repository baseline. This is a development
+[LINE 6] ## Approved organization
+[LINE 8] - **Archon** — human CEO and final decision maker; not an AI agent.
+[LINE 9] - **Sophia** — AI Managing Director and company-level orchestrator; reports to Archon.
+[LINE 25] Final approved roster: 15 entries — Archon (human CEO), Sophia (AI Managing Director), and 13 AI specialists. Total AI personnel: 14.
+[LINE 27] Approved gender metadata: Nibras, Rifq and Mizan are male; Tibyan is female.
+[LINE 30] ## Approved operating baseline
+[LINE 33] rules, approval gates and governance requirements are documented in `docs/`.
+[LINE 58] included as a completed native app in this ZIP.
+[LINE 62] 1. Review and back up the current project before changes.
+[LINE 65] `003_touros_approved_roster.sql`, then `004_kpi_framework.sql`.
+[LINE 74] - Content publication requires explicit human approval; silence is never approval.
+[LINE 75] - AI cannot independently change prices, bank details, confirm unsupported
+[LINE 76] payments, issue refunds, transfer funds, finalize bookings or make regulated
+[LINE 78] - Any paid API, hosting upgrade, domain, subscription, purchase or payment
+[LINE 79] requires separate prior explicit approval.
+[LINE 80] - Never expose Supabase service-role keys or provider secrets in frontend or
+[LINE 83] ## Honest implementation status
+[LINE 86] web, workers and integrations include role metadata or phase placeholders;
+[LINE 89] has not been completed. Complete `docs/phase-1-acceptance.md` before production.
+
+==========================================
+FILE: \agents\customer_experience\README.md
+==========================================
+[LINE 3] Reports to Sophia. See `agent.yaml` for approved responsibilities and capabilities.
+
+==========================================
+FILE: \agents\finance\README.md
+==========================================
+[LINE 3] Reports to Sophia. See `agent.yaml` for approved responsibilities and capabilities.
+
+==========================================
+FILE: \agents\intelligence\README.md
+==========================================
+[LINE 3] Reports to Sophia. See `agent.yaml` for approved responsibilities and capabilities.
+
+==========================================
+FILE: \agents\marketing\README.md
+==========================================
+[LINE 6] All marketing work follows SOP-03. Publishing requires explicit human approval.
+
+==========================================
+FILE: \agents\operations\README.md
+==========================================
+[LINE 3] Reports to Sophia. See `agent.yaml` for approved responsibilities and capabilities.
+
+==========================================
+FILE: \agents\orchestrator\README.md
+==========================================
+[LINE 4] She decomposes CEO instructions into traceable tasks, assigns specialists,
+[LINE 5] reviews outputs, requests revisions, escalates risks and reports to Archon.
+[LINE 7] Sophia is an AI role, not a human executive. Archon remains the human CEO and
+
+==========================================
+FILE: \agents\sales\README.md
+==========================================
+[LINE 3] Reports to Sophia. See `agent.yaml` for approved responsibilities and capabilities.
+
+==========================================
+FILE: \docs\api-contract.md
+==========================================
+[LINE 10] | GET | `/agents/{agent_code}` | Specialist profile |
+[LINE 14] Task creation: title (3–200 chars), description (1–10,000 chars), registered `assigned_agent_code`, priority (low/normal/high/urgent), and `requires_human_approval` (default true).
+
+==========================================
+FILE: \docs\architecture.md
+==========================================
+[LINE 4] Archon (human CEO) -> Sophia (AI Managing Director) -> department leads and specialists. Sophia coordinates all 13 specialists. Logos leads Marketing and coordinates Ereuna, Nibras, Eikona, Zayyan, Siraj, Nami and Bayan. Proodos, Rifq, Tibyan, Mizan and Genosis report directly to Sophia.
+[LINE 13] - Object storage: approved knowledge assets and generated files.
+[LINE 16] Archon -> Sophia -> Logos (marketing) or business-support specialist -> review/QC -> explicit human approval when required. Publication and consequential actions are never authorized by silence.
+[LINE 22] Operational product, price, seat, itinerary, booking and payment facts must come from approved business records/connectors. Model-generated guesses are never authoritative.
+
+==========================================
+FILE: \docs\core-system-blueprint.md
+==========================================
+[LINE 3] ## Approved organization
+[LINE 5] Archon (human CEO) ? Sophia (AI Managing Director) ? Logos (Marketing Manager) and five business-support specialists. Logos coordinates Ereuna, Nibras, Eikona, Zayyan, Siraj, Nami and Bayan. Proodos, Rifq, Tibyan, Mizan and Genosis report directly to Sophia.
+[LINE 9] 1. **Single Source of Truth:** approved business records and authorized connectors are authoritative. AI outputs are derived and never overwrite official facts without an authorized workflow.
+[LINE 11] 3. **Human-in-the-Loop:** publication, financial actions, price changes, final bookings, refunds, sensitive mutations and regulated Hajj/Umrah determinations require explicit human approval or authorized staff verification.
+[LINE 12] 4. **Full Auditability:** instructions, task assignment, agent runs, source references, revisions, approvals, status changes and outcomes must be attributable and retained under policy.
+[LINE 21] - Marketing content workflow and approval
+[LINE 24] - Finance and payment evidence
+[LINE 26] - Governance, approvals and audit
+[LINE 30] Every task must have a stable ID, tenant, origin/instruction reference, title, objective, source references, owner, assigned agent, deadline, priority, status, required approvals, output references and timestamps. All agent-to-agent delegation must be represented as a task/subtask or controlled result handoff. Status transitions must be validated server-side and audited.
+[LINE 34] KPI definitions are versioned catalog entries. Tenant-specific baselines and period observations are stored separately. Targets remain null until actual data has been collected, quality-checked and approved. KPI measurements retain formula, unit, period, source reference, freshness, sample size and quality status. Client applications have read access only; measurement and target mutations are backend-controlled.
+[LINE 40] 3. Durable task lifecycle, status history and task delegation
+[LINE 41] 4. Approval engine and immutable audit events
+[LINE 43] 6. Content workflow and publishing approval gates
+[LINE 53] No production or customer-data use until JWT verification, RLS/tenant isolation, database grants, audit completeness, backup/restore, secret handling, rate limits, monitoring, failure recovery and human-approval enforcement have been tested. No paid API, hosting, domain, subscription or upgrade is activated without Archon's prior explicit approval.
+
+==========================================
+FILE: \docs\final-roster.md
+==========================================
+[LINE 1] # TOUROS AI TEAM — Final Approved Roster
+[LINE 5] | 1 | **Archon** | CEO | Human CEO; final decision maker and approver. |
+[LINE 6] | 2 | **Sophia** | AI Managing Director | Company-level AI orchestrator; receives CEO instructions and coordinates all 13 specialists. |
+[LINE 10] | 6 | **Eikona** | Social Media Manager | Plans social calendars, channel distribution, engagement and performance reviews. |
+[LINE 23] - Archon is the human CEO and final decision maker; Archon is not an AI agent.
+[LINE 24] - Sophia is the AI Managing Director and reports to Archon.
+[LINE 29] **Count:** 15 roster entries = 1 human CEO + 1 AI Managing Director + 13 AI specialists. Total AI personnel: 14.
+[LINE 31] ## Approved gender metadata
+[LINE 33] - Male: Archon, Logos, Nibras, Zayyan, Siraj, Rifq, Mizan, Proodos, Genosis.
+
+==========================================
+FILE: \docs\implementation-roadmap.md
+==========================================
+[LINE 1] # Approved Implementation Roadmap
+[LINE 4] 2. Database Core: migrations, tenant model, memberships, RLS, roles and grants.
+[LINE 7] 5. Approval Engine, Permission Control, Audit Trail and Compliance Guard.
+[LINE 10] 8. CRM, WhatsApp and travel operations integrations (only after security and consent review).
+[LINE 13] 11. Production readiness, monitoring, backups, recovery and deployment review.
+[LINE 16] trial requires separate explicit approval before activation.
+
+==========================================
+FILE: \docs\kpi-framework.md
+==========================================
+[LINE 5] Numeric targets are deliberately unset. TOUROS first collects a representative, validated baseline from actual business operations. A target may only be proposed after the baseline period, metric definition, data quality, sample size and business context have been reviewed and approved by Archon or an authorized human.
+[LINE 7] Every KPI record must retain its owner, formula, unit, cadence, source of truth, period, freshness, sample size and validation status. Missing or stale data is reported as unavailable/stale, never fabricated.
+[LINE 13] | Sophia — AI Managing Director | Task completion | Completed eligible tasks / all eligible tasks × 100 | Weekly | Task records and status history |
+[LINE 14] | Sophia | SLA attainment | Tasks completed by deadline / tasks with deadline × 100 | Weekly | Task records and status history |
+[LINE 15] | Sophia | Orchestration error rate | Confirmed orchestration-error tasks / processed tasks × 100 | Weekly | Agent runs, reviews, audit events |
+[LINE 16] | Logos — AI Marketing Manager | Marketing delivery completion | Accepted marketing deliverables on time / eligible deliverables × 100 | Monthly | Marketing tasks and review decisions |
+[LINE 17] | Ereuna — Research Intelligence | Research accuracy | Verified factual claims / factual claims checked × 100 | Monthly | Research evidence and Nibras review |
+[LINE 18] | Ereuna | Insight acceptance | Accepted actionable insights / insights submitted × 100 | Monthly | Research tasks and review decisions |
+[LINE 20] | Bayan | Content quality acceptance | Drafts accepted without major revision / drafts reviewed × 100 | Monthly | Content review and approval records |
+[LINE 21] | Nibras — Quality Control | Content factual error rate | Confirmed factual errors / factual claims reviewed × 100 | Monthly | QC findings and content review records |
+[LINE 22] | Nibras | Policy compliance | Items passing all applicable checks / items reviewed × 100 | Monthly | QC checklist and audit records |
+[LINE 23] | Siraj — Video Producer | Video output acceptance | Video deliverables accepted / video deliverables reviewed × 100 | Monthly | Video task and review records |
+[LINE 24] | Zayyan — Graphic Designer | Design output acceptance | Design deliverables accepted / design deliverables reviewed × 100 | Monthly | Design task and review records |
+[LINE 29] | Nami | CAC | Approved acquisition cost / new attributed customers | Monthly | Finance ledger, ad platforms, CRM |
+[LINE 36] | Tibyan | Document accuracy | Documents passing authorized checklist / documents checked × 100 | Per departure | Document checklist and authorized verification |
+[LINE 37] | Mizan — Finance & Administration | Reconciliation accuracy | Matched transactions / transactions reconciled × 100 | Monthly | Finance ledger and bank/payment evidence |
+[LINE 38] | Mizan | Financial report accuracy | Validated report line items / report line items sampled × 100 | Monthly | Finance ledger and review records |
+[LINE 44] - **SLA:** each task type must have an approved service window; no universal SLA is assumed.
+[LINE 45] - **Error rate:** count only confirmed errors, classify severity, and preserve the denominator and review sample.
+[LINE 46] - **Content quality:** distinguish minor edits from major revisions using an approved rubric.
+[LINE 48] - **CPL/CAC/ROAS:** define attribution window, included cost components, refunds/cancellations treatment and revenue recognition before reporting.
+[LINE 49] - **Response time:** report median and, where useful, percentile distribution; exclude periods only under an approved service-hours policy.
+[LINE 50] - **Booking/document accuracy:** only count checks performed against the current authorized checklist.
+[LINE 58] 4. Record the baseline period, value, sample size, method and reviewer.
+[LINE 59] 5. Review the baseline with the relevant department owner and Archon/authorized human.
+[LINE 61] 7. Review targets periodically; never silently rewrite historical definitions or baselines.
+[LINE 65] Show current value, baseline, approved target (only after approval), period-over-period change, freshness, sample size, data-quality state and source link. If a baseline or source is missing, display `Belum tersedia` / `Data belum tervalidasi` rather than a fabricated score.
+
+==========================================
+FILE: \docs\legacy-name-mapping.md
+==========================================
+[LINE 1] # Legacy Name Mapping — Approved TOUROS Roster
+[LINE 3] | Legacy identity | Approved TOUROS identity |
+[LINE 7] | Quality Control (unnamed legacy role) | Nibras |
+[LINE 8] | Marketing Manager (unnamed legacy role) | Logos |
+[LINE 9] | Social Media Manager (unnamed legacy role) | Eikona |
+[LINE 10] | Graphic Designer (unnamed legacy role) | Zayyan |
+[LINE 11] | Video Producer (unnamed legacy role) | Siraj |
+[LINE 12] | Digital Marketing Manager (unnamed legacy role) | Nami |
+[LINE 13] | Content Strategist (unnamed legacy role) | Bayan |
+[LINE 20] Archon is the human CEO and is not a renamed AI agent.
+
+==========================================
+FILE: \docs\package-manifest.md
+==========================================
+[LINE 3] This archive carries forward the v2.1 starter files and approved additions:
+[LINE 4] - Approved TOUROS roster and role metadata
+[LINE 8] - Repository structure matching the approved organization
+
+==========================================
+FILE: \docs\phase-1-acceptance.md
+==========================================
+[LINE 4] - [ ] Archon is documented as human CEO and is not an AI agent record.
+[LINE 5] - [ ] Sophia is the AI Managing Director/orchestrator and reports to Archon.
+[LINE 17] - [ ] Approval and audit records cannot be written directly by browser clients.
+[LINE 18] - [ ] Content cannot transition to published without explicit CEO approval.
+[LINE 29] - [ ] Add Android client only after API/auth contract and security review pass.
+[LINE 34] - [ ] Backups and restore test completed.
+[LINE 44] - [ ] Verify KPI targets remain NULL until a human-approved target-setting workflow exists.
+[LINE 46] - [ ] Implement versioned metric definitions, target approval history and server-side write APIs before operational KPI use.
+[LINE 47] - [ ] Complete task status history, controlled agent delegation, approval enforcement and audit tests.
+
+==========================================
+FILE: \docs\repository-structure.md
+==========================================
+[LINE 18] ¦   +-- orchestrator/                # Sophia; Archon is human CEO
+[LINE 41] approved roster/KPI/SOP documentation. Agent folders contain approved role
+
+==========================================
+FILE: \docs\security.md
+==========================================
+[LINE 4] 2. Authorization: RBAC by tenant membership and role; enforce in API and database RLS.
+[LINE 6] 4. Secrets: use cloud secret manager; rotate API keys; never expose service-role or model keys.
+[LINE 8] 6. Human approvals: required for price changes, payments, refunds, bank details, final bookings,
+[LINE 10] 7. Audit: append-only events for task assignment, agent runs, approvals and external actions.
+[LINE 12] 9. Data protection: minimize passport, identity and payment data in model context; redact logs.
+
+==========================================
+FILE: \docs\sop-operating-model.md
+==========================================
+[LINE 3] This document preserves the eight approved SOP areas while applying the approved TOUROS roster.
+[LINE 6] All work enters through Archon ? Sophia. Sophia defines the objective, creates durable tasks/subtasks, assigns the appropriate agent, tracks deadlines and status, reviews outputs, requests revisions and reports the final result to Archon. Required task fields: task ID, tenant, instruction/source references, owner, assigned agent, deadline, priority, status, output reference and approval requirements.
+[LINE 8] Statuses: Pending, Assigned, In Progress, Review, Revision, Approval, Completed, Blocked. Agents may not issue uncontrolled direct commands to one another; handoffs must be recorded through Sophia-controlled task relationships.
+[LINE 11] Approved product records are the single source of truth. Required fields include package name/type, departure date, duration, price/payment terms, airline/flight details, hotels/room categories, destinations, itinerary, inclusions/bonuses, seat availability, terms and travel documents. Missing, stale or unverified facts must be escalated to authorized staff. AI must never invent prices, seats, facilities, flights, hotels or departure promises.
+[LINE 14] Logos leads the Marketing Department. Ereuna researches; Bayan plans and writes content; Nibras performs factual, quality, brand, safety and compliance checks; Zayyan creates graphic assets; Siraj produces video; Eikona plans social distribution; Nami manages digital marketing (SEO, SEM, GEO, AEO and campaigns). Brand palette: Royal Blue #143890, Deep Navy #0B1F50, Secondary Blue #2453A6, Premium Gold #D6A62B, Champagne Gold #E7C987, Pure White #FFFFFF, Warm Ivory #FFF9F0. Content publication requires explicit human approval; silence is never approval.
+[LINE 20] Tibyan coordinates registration, passport/document checklist, booking records, manifests, seat status, manasik schedule, rooming, itinerary, Tour Leader/Muthawif information and departure checklist. Official Hajj/Umrah, visa, document and departure determinations require authorized staff verification.
+[LINE 22] ## SOP-06 — Finance & Payment
+[LINE 23] Mizan supports transaction recording, payment monitoring, reminders, receivables, settlement and revenue/cost reporting. AI cannot change bank details, assert receipt without authoritative evidence, issue refunds or transfer funds without human authorization.
+[LINE 26] Genosis prepares daily lead/inquiry/booking/payment reports; weekly content/ad performance; monthly revenue/cost/conversion/profitability; per-departure passenger/occupancy/payment reports; and quarterly market/growth/opportunity analysis. Reports must disclose period, metric definition, source, freshness and limitations.
+[LINE 29] Research, analysis, drafts and internal QC may run within authorized access. Publishing, special negotiations, price changes, final bookings, payment confirmation without authoritative evidence, refunds, transfers, sensitive data changes and regulated Hajj/Umrah determinations require the relevant human approval or authorized verification. Enforce least privilege, tenant isolation, source traceability, approval records and audit logging.
+
+==========================================
+FILE: \integrations\README.md
+==========================================
+[LINE 3] Reserved for approved external integrations such as WhatsApp, CRM channels,
+[LINE 4] social platforms, payment status sources and travel systems. Each integration
+[LINE 5] requires explicit credentials, scopes, privacy review and governance controls.
+
+AUDIT COMPLETE
+Database connection: NOT USED
+SQL executed: NO
+Source modified: NO

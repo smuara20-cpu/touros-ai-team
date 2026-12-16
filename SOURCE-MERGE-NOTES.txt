@@ -1,0 +1,18 @@
+TOUROS ENTERPRISE MERGE BASE — V4 + SOURCE RECOVERY
+
+1. TOUROS-HERMES3D/ is the structured v4 visual/workspace baseline.
+2. TOUROS-HERMES3D/source-recovery/TOUROS-AI-TEAM-FULL-SOURCE-original-flat.zip
+   preserves the separately supplied full-source archive byte-for-byte.
+
+IMPORTANT SOURCE INTEGRITY NOTE
+The supplied TOUROS-AI-TEAM-FULL-SOURCE.zip contained 793 entries but zero
+directory paths (all entries were at archive root). It contains duplicate
+basenames (for example README.md, package.json, route.ts and page.tsx).
+Therefore its original folder hierarchy cannot be safely reconstructed from
+that archive alone. The flat source archive is preserved intact; no guessed
+file placement or overwrite was performed.
+
+NEXT REQUIRED INPUT
+Recreate the full source ZIP from D:\Flutter\touros-ai-team while preserving
+relative paths, and exclude .env, .env.local, .env.production, credentials,
+node_modules, .next, .git, .venv, __pycache__, and generated caches.

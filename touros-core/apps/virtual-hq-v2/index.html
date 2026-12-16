@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOUROS AI — Virtual Headquarters v2.1</title>
+<style>
+:root{--navy:#0b1f50;--royal:#143890;--blue:#2453a6;--gold:#d6a62b;--ivory:#fff9f0;--bg:#edf1f7;--ink:#172642;--muted:#71809b;--line:#e1e7f0;--green:#16845b;--amber:#b7791f;--red:#b93838}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+.app{height:100%;display:grid;grid-template-columns:252px minmax(0,1fr);grid-template-rows:64px minmax(0,1fr)}
+.sidebar{grid-row:1/3;background:linear-gradient(180deg,#0b1f50,#102a60);color:#fff;padding:18px 13px;display:flex;flex-direction:column;gap:15px;overflow:auto;z-index:4}
+.brand{display:flex;gap:10px;align-items:center;padding:2px 8px 17px;border-bottom:1px solid #ffffff20}.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#f3d77c,#c18b1d);display:grid;place-items:center;color:#10234c;font-weight:900}.brand b{font-size:13px;letter-spacing:.08em}.brand small{display:block;color:#b8c8e9;font-size:9px;margin-top:3px}
+.nav-label{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:#91a7cf;padding:7px 10px 2px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#dce5f5;padding:9px 10px;border-radius:9px;text-align:left;font-size:11px;cursor:pointer;display:flex;gap:10px;align-items:center}.nav button:hover,.nav button.active{background:#ffffff1b;color:white}.nav .ico{width:18px;text-align:center;color:#e2bd55;font-size:14px}.side-foot{margin-top:auto;border-top:1px solid #ffffff20;padding:12px 9px;color:#a9b9d5;font-size:10px;line-height:1.6}
+.topbar{grid-column:2;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:3}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 10px;font-size:10px;color:#53627c}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#18a36d;margin-right:6px}.founder{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700}
+.main{grid-column:2;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;padding:12px}.stage{position:relative;min-width:0;min-height:0;background:linear-gradient(150deg,#e8eff9,#faf7ef);border:1px solid #dfe6f1;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px #1a31500c}.stage-head{position:absolute;left:16px;top:14px;z-index:2;pointer-events:none}.stage-head h1{margin:0;font-size:17px;color:#102650}.stage-head p{margin:5px 0;color:#65748f;font-size:10px}.stage-tools{position:absolute;right:12px;top:12px;z-index:3;display:flex;gap:6px}.tool{border:1px solid #dce3ee;background:#ffffffeb;color:#263957;padding:7px 9px;border-radius:8px;font-size:10px;cursor:pointer}.tool.primary{background:var(--royal);border-color:var(--royal);color:white}#office{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}.hint{position:absolute;left:14px;bottom:12px;z-index:2;background:#ffffffdf;border:1px solid #e1e7ef;padding:7px 10px;border-radius:8px;font-size:9px;color:#64738e;pointer-events:none}
+.right{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;box-shadow:0 5px 18px #1a315008}.card h3{font-size:12px;margin:0 0 10px;color:#17294b}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.metric{background:#f5f7fb;border-radius:9px;padding:10px}.metric strong{font-size:20px;color:var(--navy);display:block}.metric span{font-size:9px;color:#7a879d}.agent-list{display:grid;gap:5px;max-height:210px;overflow:auto}.agent-row{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;cursor:pointer;border:1px solid transparent}.agent-row:hover,.agent-row.selected{background:#f2f5fb;border-color:#dce5f5}.avatar-mini{width:27px;height:27px;border-radius:8px;background:#e6edf9;display:grid;place-items:center;font-size:9px;font-weight:800;color:#173b78}.agent-name{font-size:10px;font-weight:700}.agent-role{font-size:9px;color:#8490a5;margin-top:2px}.status{margin-left:auto;font-size:9px;color:var(--green);white-space:nowrap}.detail{display:grid;gap:8px}.detail-top{display:flex;align-items:center;gap:9px}.detail-avatar{width:42px;height:42px;border-radius:12px;background:#eaf0fa;display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--royal)}.detail h4{margin:0;font-size:12px}.detail p{margin:4px 0 0;font-size:9px;color:var(--muted)}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.detail-cell{background:#f6f8fb;border-radius:8px;padding:8px}.detail-cell span{display:block;font-size:8px;color:#8793a8}.detail-cell b{display:block;font-size:10px;margin-top:3px;overflow-wrap:anywhere}.feed{display:grid;gap:8px;max-height:220px;overflow:auto}.feed-item{display:flex;gap:7px;font-size:9px;line-height:1.45;color:#596984}.feed-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:4px;flex:none}.footnote{font-size:8px;color:#9aa5b7;line-height:1.5;margin-top:8px}.room-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.room-shortcuts button,.routine-actions button{border:1px solid var(--line);border-radius:8px;background:#f6f8fb;padding:7px 5px;font-size:9px;color:#344565;cursor:pointer}.room-shortcuts button:hover,.routine-actions button:hover{border-color:#9bb2dc;background:#edf3ff}.routine-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.routine-actions button:disabled{opacity:.4;cursor:not-allowed}.panel{grid-column:2;min-height:0;overflow:auto;padding:18px}.main[hidden],.panel[hidden]{display:none!important}.panel-wrap{max-width:1200px;margin:auto}.panel h1{font-size:22px;margin:0 0 5px;color:var(--navy)}.sub{font-size:11px;color:var(--muted);margin:0 0 16px}.panel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.panel-card{background:white;border:1px solid var(--line);border-radius:12px;padding:13px}.panel-card h3{font-size:12px;margin:0 0 8px}.panel-card p{font-size:10px;line-height:1.5;color:var(--muted)}.panel-card strong{font-size:20px;color:var(--navy)}.table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;font-size:10px}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.table th{background:#f5f7fb;color:#53627c}.tag{display:inline-block;border-radius:20px;padding:4px 7px;background:#edf2fa;color:#36517e;font-size:9px}.empty{background:white;border:1px dashed #ccd6e5;border-radius:12px;padding:25px;text-align:center;color:var(--muted);font-size:11px}.agent-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.agent-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}.agent-card:hover{border-color:#aabbd7}.agent-card b{font-size:11px}.agent-card small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.agent-card .tag{margin-top:9px}.modal{position:fixed;inset:0;background:#08163188;display:none;place-items:center;z-index:20;padding:18px}.modal.show{display:grid}.modal-box{width:min(520px,100%);background:#fff;border-radius:15px;padding:18px}.modal-box h2{font-size:16px;margin:0 0 8px}.modal-box p{font-size:11px;color:var(--muted);line-height:1.5}.modal-box textarea{width:100%;height:110px;border:1px solid var(--line);border-radius:9px;padding:10px;font:12px inherit}.modal-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}.modal-actions button{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:white;cursor:pointer}.modal-actions .primary{background:var(--royal);color:white}
+@media(max-width:1120px){.app{grid-template-columns:70px minmax(0,1fr)}.sidebar{padding:16px 8px}.brand{justify-content:center}.brand>div:last-child,.nav-label,.nav button span:not(.ico),.side-foot{display:none}.nav button{justify-content:center}.main{grid-template-columns:minmax(0,1fr) 285px}}
+@media(max-width:760px){html,body{overflow:auto}.app{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:58px auto auto}.sidebar{grid-row:2;grid-column:1;flex-direction:row;overflow:auto;padding:6px}.brand,.nav-label,.side-foot{display:none}.nav{display:flex}.nav button{white-space:nowrap}.topbar{grid-column:1}.main{grid-column:1;grid-template-columns:1fr;grid-template-rows:65vh auto}.panel{grid-column:1}.panel-grid,.agent-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="mark">T</div><div><b>TOUROS AI</b><small>VIRTUAL HEADQUARTERS v2</small></div></div>
+  <div class="nav-label">Command Center</div><nav class="nav" id="nav-main"></nav>
+  <div class="nav-label">Work Management</div><nav class="nav" id="nav-work"></nav>
+  <div class="nav-label">Business Departments</div><nav class="nav" id="nav-business"></nav>
+  <div class="nav-label">Governance</div><nav class="nav" id="nav-gov"></nav>
+  <div class="side-foot">TOUROS AI TEAM<br>Founder authority: ARCHON<br>Prototype · Local simulation only</div>
+</aside>
+<header class="topbar"><div class="crumb">TOUROS / <b id="crumb">Virtual Headquarters</b></div><div class="top-actions"><span class="pill" id="runtime"><i class="dot"></i>Connecting runtime…</span><span class="pill">14 official AI agents</span><span class="founder">A</span></div></header>
+<main class="main" id="main-office">
+  <section class="stage"><div class="stage-head"><h1>TOUROS Virtual Office</h1><p>Single-floor isometric headquarters · Live agent activity follows FastAPI runtime</p></div><div class="stage-tools"><span class="pill">SINGLE FLOOR · OPEN PLAN</span><button class="tool" id="resetView">Reset view</button><button class="tool primary" id="focusMeeting">Meeting room</button></div><canvas id="office"></canvas><div class="hint">Drag: rotate · Scroll: zoom · Click an agent: open profile · Activity is runtime-backed</div></section>
+  <aside class="right">
+    <section class="card"><h3>HQ Overview · Live Runtime</h3><div class="metrics"><div class="metric"><strong id="m-agents">14</strong><span>Official AI Agents</span></div><div class="metric"><strong id="m-active">0</strong><span>Tasks in progress</span></div><div class="metric"><strong id="m-review">0</strong><span>Awaiting review</span></div><div class="metric"><strong id="m-done">0</strong><span>Completed tasks</span></div></div></section>
+    <section class="card"><div style="display:flex;justify-content:space-between"><h3>Agent Directory</h3><small id="agent-count">14 personnel</small></div><div class="agent-list" id="agent-list"></div></section>
+    <section class="card"><h3>Selected Personnel</h3><div id="agent-detail" class="detail"><div class="empty">Select an agent.</div></div></section>
+    <section class="card"><h3>Office Facilities</h3><div class="room-shortcuts"><button data-room="meeting">Meeting</button><button data-room="lounge">Lounge</button><button data-room="dining">Kantin</button><button data-room="prayer">Musholla</button><button data-room="rest">Rest room</button><button data-room="gym">Gym</button></div></section>
+    <section class="card"><h3>Routine Simulation · Non-work</h3><div class="routine-actions"><button data-routine="lounge">Sofa</button><button data-routine="dining">Makan</button><button data-routine="gym">Gym</button><button data-routine="sleep">Istirahat</button><button data-routine="desk">Kembali</button></div><p class="footnote">Hanya agent berstatus ready yang dapat menjalankan rutinitas simulasi. Rutinitas tidak mengubah status task atau mengaku sebagai pekerjaan.</p></section>
+    <section class="card"><h3>HQ Activity Feed · Runtime Events</h3><div class="feed" id="feed"><div class="empty">Menunggu event runtime…</div></div><p class="footnote">Tidak ada aktivitas pekerjaan contoh. Feed hanya menampilkan event yang diterima dari API runtime.</p></section>
+  </aside>
+</main>
+<section class="panel" id="module-panel" hidden><div class="panel-wrap" id="panel-content"></div></section>
+</div>
+<div class="modal" id="instruction-modal"><div class="modal-box"><h2>Instruksi kepada Sophia</h2><p>Demo tahap pertama hanya membuat proposal melalui runtime lokal. Persetujuan tetap dilakukan terpisah oleh Archon.</p><textarea id="instruction" placeholder="Tuliskan instruksi kerja untuk Sophia…"></textarea><div class="modal-actions"><button id="cancel-instruction">Batal</button><button class="primary" id="submit-instruction">Buat proposal</button></div></div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.161.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.161.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const API='http://127.0.0.1:8091';
+const roster=[
+['SOPHIA','Sophia','AI Managing Director','Executive HQ',0x315b9d,'female'],
+['EREUNA','Ereuna','Research Intelligence','Research & Quality',0x9b6a9e,'female'],
+['NIBRAS','Nibras','Quality Control','Research & Quality',0x244f8e,'male'],
+['LOGOS','Logos','AI Marketing Manager','Marketing Command',0x173b78,'male'],
+['EIKONA','Eikona','Social Media Manager','Creative Studio',0x9b6a9e,'female'],
+['ZAYYAN','Zayyan','Graphic Designer','Creative Studio',0xc69b36,'male'],
+['SIRAJ','Siraj','Video Producer','Creative Studio',0x173b78,'male'],
+['NAMI','Nami','Digital Marketing Manager','Digital Growth',0x9b6a9e,'female'],
+['RIFQ','Rifq','Customer Experience','Business Support',0x173b78,'male'],
+['MIZAN','Mizan','Finance & Administration','Business Support',0x537d9e,'male'],
+['PROODOS','Proodos','Sales & CRM','Business Support',0x537d9e,'male'],
+['BAYAN','Bayan','Content Strategist','Creative Studio',0x9b6a9e,'female'],
+['TIBYAN','Tibyan','Travel Operations','Business Support',0x9b6a9e,'female'],
+['GENOSIS','Genosis','Business Intelligence','Business Support',0x537d9e,'male']
+].map((a,i)=>({code:a[0],name:a[1],role:a[2],department:a[3],color:a[4],gender:a[5],index:i,task:null,routine:'desk',status:'ready'}));
+const navGroups={
+'nav-main':[['⌂','Executive Dashboard','dashboard'],['▦','Virtual Office 3D','office'],['♟','Agent Directory','agents'],['☷','Task Management','tasks'],['⇄','Workflow & Orchestration','workflow'],['▤','Project Board','projects']],
+'nav-work':[['▣','Work Products & Documents','documents'],['✓','Nibras Quality Control','quality'],['◈','Knowledge & Memory','knowledge'],['⌕','Research Intelligence','research'],['▥','Reports & KPI','reports']],
+'nav-business':[['✦','Marketing & Strategy','marketing'],['⌕','Digital Marketing & SEO','digital'],['◎','Social Media & Content','social'],['✎','Creative Studio','creative'],['♧','Sales & CRM','crm'],['♡','Customer Experience','cx'],['✈','Travel Operations','travel'],['＄','Finance & Administration','finance']],
+'nav-gov':[['♜','Archon Approvals','approvals'],['◷','Decision & Audit Log','audit'],['◉','System Monitoring','monitoring'],['⚙','Settings & Permissions','settings']]
+};
+let currentModule='office', selected='SOPHIA', agents=roster, tasks=[], events=[], health=null, scene,camera,renderer,controls,clock;
+const $=id=>document.getElementById(id);
+for(const [id,items] of Object.entries(navGroups)){const el=$(id);for(const [ico,label,key] of items){const b=document.createElement('button');b.innerHTML=`<span class="ico">${ico}</span><span>${label}</span>`;b.dataset.module=key;b.onclick=()=>showModule(key,label);el.appendChild(b)}}
+function showModule(key,label){currentModule=key;$('crumb').textContent=label;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.module===key));$('main-office').hidden=key!=='office';$('module-panel').hidden=key==='office';if(key!=='office')renderModule(key,label)}
+function renderModule(key,label){const p=$('panel-content');const taskRows=tasks.map(t=>`<tr><td>${esc(t.title||'Untitled')}</td><td>${esc(t.assigned_agent||t.requested_agent||'—')}</td><td><span class="tag">${esc(t.status||'unknown')}</span></td><td>${esc(t.category||'—')}</td></tr>`).join('');const agentCards=agents.map(a=>`<div class="agent-card" data-agent="${a.code}"><b>${a.name}</b><small>${a.role} · ${a.department}</small><span class="tag">${esc(a.status)}</span><small>${a.task?esc(a.task.title):'Tidak ada task aktif'}</small></div>`).join('');
+let body='';
+if(key==='dashboard')body=`<div class="panel-grid"><div class="panel-card"><h3>AI Personnel</h3><strong>14</strong><p>Roster resmi TOUROS.</p></div><div class="panel-card"><h3>Tasks in progress</h3><strong>${tasks.filter(t=>t.status==='in_progress').length}</strong><p>Data runtime saat ini.</p></div><div class="panel-card"><h3>Awaiting review</h3><strong>${tasks.filter(t=>t.status==='review').length}</strong><p>Menunggu pemeriksaan.</p></div><div class="panel-card"><h3>Completed</h3><strong>${tasks.filter(t=>t.status==='completed').length}</strong><p>Task yang berstatus completed.</p></div><div class="panel-card"><h3>Runtime mode</h3><strong>${health?.mode||'unknown'}</strong><p>Model calls: ${health?.model_calls?'true':'false'}.</p></div><div class="panel-card"><h3>External actions</h3><strong>${health?.external_actions?'Enabled':'Disabled'}</strong><p>Governance baseline tetap berlaku.</p></div></div>`;
+else if(key==='agents')body=`<div class="agent-cards">${agentCards}</div>`;
+else if(key==='tasks'||key==='projects')body=`<table class="table"><thead><tr><th>Task</th><th>Agent</th><th>Status</th><th>Category</th></tr></thead><tbody>${taskRows||'<tr><td colspan="4">Belum ada task dalam runtime.</td></tr>'}</tbody></table>`;
+else if(key==='workflow')body=`<div class="panel-grid"><div class="panel-card"><h3>Sophia Orchestrator</h3><p>Proposal planning endpoint tersedia melalui runtime lokal.</p><button class="tool primary" id="open-sophia">Buat proposal instruksi</button></div><div class="panel-card"><h3>Task dependency</h3><p>Belum diimplementasikan pada runtime saat ini. Tidak ada dependency yang diasumsikan.</p></div><div class="panel-card"><h3>Agent handoff</h3><p>Belum diimplementasikan sebagai pipeline terorkestrasi.</p></div></div>`;
+else if(key==='documents')body=`<div class="empty">Work product dan penyimpanan dokumen persisten belum tersedia pada backend v1. Task detail saat ini menyimpan artefak di memori runtime.</div>`;
+else if(key==='quality')body=`<div class="empty">Nibras Quality Gate belum diimplementasikan sebagai service terpisah. Task review yang terlihat berasal dari status runtime.</div>`;
+else if(key==='approvals')body=`<div class="empty">Proposal approvals hanya dapat diperiksa melalui API lokal. Approval produksi yang terautentikasi belum tersedia. Jangan gunakan endpoint simulasi sebagai otorisasi produksi.</div>`;
+else if(key==='audit')body=`<div class="table"><table class="table"><thead><tr><th>Event</th><th>Agent</th><th>Task</th><th>Time</th></tr></thead><tbody>${events.map(e=>`<tr><td>${esc(e.event_type)}</td><td>${esc(e.agent_code||'—')}</td><td>${esc(e.task_id||'—')}</td><td>${esc((e.timestamp||'').slice(11,19))}</td></tr>`).join('')||'<tr><td colspan="4">Belum ada event runtime.</td></tr>'}</tbody></table></div>`;
+else body=`<div class="empty"><b>${label}</b><br>Modul navigasi sudah disiapkan. Fitur operasional modul ini akan diaktifkan setelah service backend dan hak aksesnya tersedia. Tidak ada data contoh yang ditampilkan sebagai data nyata.</div>`;
+p.innerHTML=`<h1>${label}</h1><p class="sub">TOUROS AI Team · Data aktual hanya ditampilkan jika tersedia dari runtime.</p>${body}`;
+p.querySelectorAll('[data-agent]').forEach(el=>el.onclick=()=>{selected=el.dataset.agent;showModule('office','Virtual Office 3D');selectAgent(selected)});
+const btn=p.querySelector('#open-sophia');if(btn)btn.onclick=openInstruction;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function taskFor(code){return tasks.filter(t=>(t.assigned_agent||t.requested_agent||'').toUpperCase()===code).sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')))[0]||null}
+function statusLabel(s){return ({in_progress:'Bekerja',assigned:'Ditugaskan',review:'Review',blocked:'Terhambat',completed:'Selesai',ready:'Ready'})[s]||s||'Ready'}
+function refreshAgentStates(){for(const a of agents){a.task=taskFor(a.code);a.status=a.task?.status||'ready';if(a.status==='assigned')a.status='assigned'}$('m-agents').textContent=agents.length;$('m-active').textContent=tasks.filter(t=>t.status==='in_progress').length;$('m-review').textContent=tasks.filter(t=>t.status==='review').length;$('m-done').textContent=tasks.filter(t=>t.status==='completed').length;$('agent-count').textContent=agents.length+' personnel';renderAgentList();renderDetail();if(currentModule!=='office')renderModule(currentModule,$('crumb').textContent)}
+function renderAgentList(){$('agent-list').innerHTML=agents.map(a=>`<div class="agent-row ${a.code===selected?'selected':''}" data-code="${a.code}"><div class="avatar-mini">${a.name.slice(0,2)}</div><div><div class="agent-name">${a.name}</div><div class="agent-role">${a.role}</div></div><span class="status">${statusLabel(a.status)}</span></div>`).join('');$('agent-list').querySelectorAll('[data-code]').forEach(el=>el.onclick=()=>selectAgent(el.dataset.code))}
+function renderDetail(){const a=agents.find(x=>x.code===selected);if(!a)return;const t=a.task;$('agent-detail').innerHTML=`<div class="detail-top"><div class="detail-avatar">${a.name.slice(0,2)}</div><div><h4>${a.name}</h4><p>${a.role}</p></div></div><div class="detail-grid"><div class="detail-cell"><span>Department</span><b>${a.department}</b></div><div class="detail-cell"><span>Runtime</span><b>${statusLabel(a.status)}</b></div><div class="detail-cell"><span>Current task</span><b>${t?esc(t.title):'No active task'}</b></div><div class="detail-cell"><span>Task ID</span><b>${t?esc(t.task_id):'—'}</b></div></div><div class="detail-cell"><span>Work product</span><b>${t?.work_product?.artifact_type||'Belum ada artefak aktif'}</b></div><div class="footnote">Financial actions: Not permitted · Status derived from runtime tasks.</div>`}
+function selectAgent(code){selected=code;renderAgentList();renderDetail();const obj=characters.find(c=>c.agent.code===code);if(obj)controls.target.copy(obj.root.position).add(new THREE.Vector3(0,1,0))}
+function renderFeed(){$('feed').innerHTML=events.slice().reverse().slice(0,35).map(e=>`<div class="feed-item"><i class="feed-dot"></i><div><b>${esc(e.agent_code||'RUNTIME')} · ${esc(e.event_type||'event')}</b><br>${esc((e.timestamp||'').slice(11,19))} · ${esc(e.task_id||'')}</div></div>`).join('')||'<div class="empty">Belum ada event runtime.</div>'}
+async function getJson(path){const r=await fetch(API+path,{cache:'no-store'});if(!r.ok)throw new Error(path+' HTTP '+r.status);return r.json()}
+async function poll(){try{const [h,a,t,e]=await Promise.all([getJson('/health'),getJson('/agents'),getJson('/tasks'),getJson('/events?limit=100')]);health=h;const incoming=a.agents||[];if(incoming.length)for(const x of incoming){let target=agents.find(y=>y.code===x.code);
+if(target)Object.assign(target,{name:x.name||target.name,role:x.role||target.role,department:x.department||target.department,gender:x.gender||target.gender});
+else {
+  const idx=agents.length, floorY=(idx%2===0?0:FLOOR2), col=idx%5, row=Math.floor(idx/5);
+  const pos=[-13+col*6, -1+row*5, floorY];
+  target={code:x.code,name:x.name||x.code,role:x.role||'AI Agent',department:x.department||'New Department',gender:x.gender||'unknown',color:[0x315b9d,0x9b6a9e,0x537d9e,0xc69b36][idx%4],index:idx,task:null,routine:'desk',status:'ready'};
+  agents.push(target);desk(pos[0],pos[1],0,floorY);makeCharacter(target,pos);
+}}tasks=t.tasks||[];events=e.events||[];$('runtime').innerHTML='<i class="dot"></i>Runtime: tersambung · '+esc(h.mode||'local');refreshAgentStates();renderFeed();syncCharacters();}catch(err){$('runtime').innerHTML='<i class="dot" style="background:#c94b4b"></i>Runtime: offline · '+esc(err.message);}}
+setInterval(poll,2000);poll();
+$('cancel-instruction').onclick=()=>$('instruction-modal').classList.remove('show');
+$('submit-instruction').onclick=async()=>{const instruction=$('instruction').value.trim();if(!instruction)return alert('Instruksi masih kosong.');try{const r=await fetch(API+'/orchestrator/proposals',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({instruction})});if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();$('instruction-modal').classList.remove('show');alert('Proposal dibuat: '+d.proposal_id+'\\nStatus: '+d.status+'\\nBelum disetujui atau dijalankan.');$('instruction').value='';}catch(e){alert('Gagal membuat proposal: '+e.message)}};
+document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>focusRoom(b.dataset.room));
+document.querySelectorAll('[data-routine]').forEach(b=>b.onclick=()=>setRoutine(b.dataset.routine));
+$('resetView').onclick=()=>{camera.position.set(43,39,45);controls.target.set(0,0,0)};
+$('focusMeeting').onclick=()=>focusRoom('meeting');
+$('resetView').onclick=()=>{camera.position.set(43,39,45);controls.target.set(0,0,0)};
+function focusRoom(room){const p=roomPoints[room]||new THREE.Vector3(0,0,0);controls.target.copy(p);camera.position.set(p.x+10,p.y+12,p.z+12)}
+function setRoutine(r){const a=agents.find(x=>x.code===selected);if(!a)return;if(a.status!=='ready'){alert('Rutinitas hanya tersedia untuk agent ready tanpa task aktif.');return}a.routine=r;const c=characters.find(x=>x.agent.code===a.code);if(c)c.routineTarget=r;renderDetail()}
+const roomPoints={meeting:new THREE.Vector3(-17,0,13),lounge:new THREE.Vector3(-7,0,13),dining:new THREE.Vector3(4,0,13),prayer:new THREE.Vector3(15,0,13),rest:new THREE.Vector3(15,0,7),gym:new THREE.Vector3(15,0,-7)};
+/* Three.js scene: stylized realistic miniature office, full-body articulated characters. */
+const canvas=$('office');renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+scene=new THREE.Scene();scene.background=new THREE.Color(0xeaf0f8);scene.fog=new THREE.Fog(0xeaf0f8,65,125);
+camera=new THREE.PerspectiveCamera(34,1,.1,160);camera.position.set(43,39,45);controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;controls.dampingFactor=.065;controls.maxPolarAngle=Math.PI*.47;controls.minDistance=12;controls.maxDistance=85;
+scene.add(new THREE.HemisphereLight(0xffffff,0x9ba9bc,2.0));const sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(-12,22,13);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-30;sun.shadow.camera.right=30;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;scene.add(sun);
+const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});const M={floor:mat(0xf1eadf),wall:mat(0xfaf8f1),navy:mat(0x143890),gold:mat(0xd6a62b),wood:mat(0x987453),chair:mat(0x263a5b),screen:mat(0x15253e),glass:new THREE.MeshStandardMaterial({color:0x9eb8d4,transparent:true,opacity:.22,roughness:.25}),green:mat(0x3c9068),white:mat(0xffffff),fabric:mat(0x607c9f)};
+const world=new THREE.Group();scene.add(world);
+// SINGLE-FLOOR ARCHITECTURAL CUTAWAY — detailed open-front office.
+const FLOOR2 = 0;
+function box(parent,x,y,z,w,h,d,m,cast=true){
+  const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+  o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o;
+}
+function cylinder(parent,x,y,z,rt,rb,h,m,seg=20){
+  const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);
+  o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
+}
+function sphere(parent,x,y,z,r,m,sx=1,sy=1,sz=1){
+  const o=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),m);
+  o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;parent.add(o);return o;
+}
+const parentForLevel=()=>world;
+const trim=mat(0x343d4a), frame=mat(0x303b49), frameLight=mat(0x9ba9b7), dark=mat(0x26364f);
+const glass=new THREE.MeshPhysicalMaterial({color:0xb8d1df,transparent:true,opacity:.20,roughness:.12,metalness:.08,transmission:.18,thickness:.04});
+const floorOak=mat(0xcbb99e), tile=mat(0xe9e6df), carpet=mat(0xdfe5e9), wall=mat(0xf4f1e9), metal=mat(0x687889,.35);
+box(world,0,-.34,0,44,.58,34,mat(0x333b48));
+box(world,0,-.02,0,43.6,.10,33.6,mat(0xe6e2d9));
+box(world,0,-.085,0,42.9,.04,32.9,floorOak,false);
+const grid=new THREE.GridHelper(42,42,0xd4cabb,0xe6dfd3);grid.position.y=-.005;world.add(grid);
+
+// Cutaway perimeter: solid rear/side returns, low front edge, all interior visible.
+function perimeterWall(x,z,w,d,h=2.55,low=false){
+  const m=wall; box(world,x,h/2,z,w,h,d,m,false);
+  const topY=h; if(w>d)box(world,x,topY,z,w,.10,.12,frame,false);else box(world,x,topY,z,.12,.10,d,frame,false);
+}
+perimeterWall(0,-16.45,43,.22,2.8); // rear wall
+perimeterWall(-21.45,-1,.22,30.8,2.5);
+perimeterWall(21.45,-1,.22,30.8,1.25,true);
+perimeterWall(0,16.45,43,.22,.72,true);
+
+// Rear facade windows with mullions and warm daylight bays.
+for(let i=0;i<8;i++){
+ const x=-18.2+i*5.2;
+ box(world,x,1.55,-16.28,4.65,2.25,.045,glass,false);
+ box(world,x,2.72,-16.22,4.78,.09,.12,frameLight,false);
+ box(world,x,.42,-16.22,4.78,.08,.12,frameLight,false);
+ for(const dx of [-2.25,0,2.25])box(world,x+dx,1.55,-16.20,.055,2.25,.08,frame,false);
+}
+function label(text,x,z,color=0x143890){
+ const g=new THREE.Group();box(g,0,0,0,4.2,.38,.08,mat(color));
+ const c=document.createElement('canvas');c.width=640;c.height=100;
+ const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.font='bold 32px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,320,50);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+ const plane=new THREE.Mesh(new THREE.PlaneGeometry(4.05,.32),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+ plane.position.z=.052;g.add(plane);g.position.set(x,2.15,z);world.add(g);return g;
+}
+function zone(x,z,w,d,color=0xf0eee8){
+ box(world,x,.035,z,w,.055,d,mat(color),false);
+ // subtle timber/carpet border
+ const edge=mat(0xb6aa98);
+ box(world,x,.075,z-d/2,w,.035,.07,edge,false);box(world,x,.075,z+d/2,w,.035,.07,edge,false);
+ box(world,x-w/2,.075,z,.07,.035,d,edge,false);box(world,x+w/2,.075,z,.07,.035,d,edge,false);
+}
+function glassPartition(x,z,w,d,h=2.15,door=true){
+ // Framed glass partitions, with a deliberate door opening on long runs.
+ const horizontal=w>d, span=horizontal?w:d, opening=door?1.25:0;
+ const pieces=opening?[ (span-opening)/2, (span-opening)/2 ]:[span];
+ let offset=0;
+ for(const len of pieces){
+  const mid=offset+len/2-span/2;
+  if(horizontal){
+   box(world,x+mid,h/2,z,len,h,.055,glass,false);
+   box(world,x+mid,h,z,len,.075,.10,frame,false);
+   box(world,x+mid,.08,z,len,.10,.10,frame,false);
+   for(const end of [-1,1])box(world,x+mid+end*len/2,.99,z,.065,1.98,.10,frame,false);
+  }else{
+   box(world,x,h/2,z+mid,.055,h,len,glass,false);
+   box(world,x,h,z+mid,.10,.075,len,frame,false);
+   box(world,x,.08,z+mid,.10,.10,len,frame,false);
+   for(const end of [-1,1])box(world,x,.99,z+mid+end*len/2,.10,1.98,.065,frame,false);
+  }
+  offset+=len+opening;
+ }
+ if(opening){
+  const mid=horizontal?x:z;
+  if(horizontal){
+   box(world,x,h/2,z,.045,h,.09,frame,false);
+   box(world,x+span/2-opening/2,h/2,z,.045,h,.09,frame,false);
+  }else{
+   box(world,x,h/2,z,.09,h,.045,frame,false);
+   box(world,x,h/2,z+span/2-opening/2,.09,h,.045,frame,false);
+  }
+ }
+}
+function plant(x,z,scale=1){
+ cylinder(world,x,.25,z,.30*scale,.36*scale,.5*scale,mat(0x9c795b));
+ for(let i=0;i<9;i++){
+  const a=i*Math.PI*2/9;
+  const leaf=new THREE.Mesh(new THREE.SphereGeometry(.16*scale,12,10),mat(i%2?0x397c59:0x4c9568));
+  leaf.scale.set(.65,2.2,.55);leaf.position.set(x+Math.cos(a)*.24*scale,.72*scale,z+Math.sin(a)*.24*scale);
+  leaf.rotation.z=Math.cos(a)*.45;leaf.rotation.x=Math.sin(a)*.35;world.add(leaf);
+ }
+}
+function desk(x,z,rot=0){
+ const g=new THREE.Group();
+ // oak worktop, metal legs, modesty panel
+ box(g,0,.78,0,2.15,.13,1.12,M.wood);
+ for(const sx of [-.91,.91])for(const sz of [-.42,.42])box(g,sx,.39,sz,.055,.72,.055,metal);
+ box(g,0,.43,-.48,1.8,.55,.055,mat(0x9b8a76));
+ // monitor, stand, keyboard, mouse and task lamp
+ box(g,0,1.25,-.32,1.02,.64,.07,M.screen);
+ box(g,0,1.25,-.275,.91,.52,.018,mat(0x587b9e),false);
+ box(g,0,.99,-.28,.12,.18,.12,metal);
+ box(g,-.03,.87,.22,.68,.035,.24,mat(0x303b4a),false);
+ sphere(g,.48,.88,.20,.065,mat(0x26364f),1,.35,1);
+ cylinder(g,.78,1.02,-.15,.035,.035,.42,metal,10);
+ sphere(g,.78,1.23,-.15,.12,mat(0xd9c38a),1,.35,1);
+ // ergonomic chair: seat, back, arms, pedestal and five-star base
+ box(g,-1.28,.72,.22,.72,.15,.68,M.chair);
+ box(g,-1.28,1.12,-.06,.68,.72,.16,M.chair);
+ for(const side of [-1,1])box(g,-1.28+side*.39,.84,.22,.10,.30,.55,metal);
+ cylinder(g,-1.28,.35,.22,.065,.065,.48,metal,12);
+ for(let i=0;i<5;i++){const a=i*Math.PI*2/5;box(g,-1.28+Math.cos(a)*.25,.12,.22+Math.sin(a)*.25,.38,.055,.07,metal).rotation.y=-a;}
+ g.position.set(x,0,z);g.rotation.y=rot;world.add(g);return g;
+}
+function sofa(x,z,w=3.2){
+ box(world,x,.46,z,w,.55,1.12,M.fabric);
+ box(world,x,.87,z-.42,w,.42,.22,M.fabric);
+ for(const sx of [-w/2+.18,w/2-.18])box(world,x+sx,.56,z,.18,.62,1.12,M.wood);
+ for(let i=0;i<3;i++)box(world,x-w*.32+i*w*.32,.77,z-.12,.76,.13,.72,mat(0xaebbc7));
+}
+function tableSet(x,z){
+ cylinder(world,x,.52,z,.78,.78,.14,M.wood,28);
+ cylinder(world,x,.28,z,.10,.10,.46,metal,12);
+ for(const [dx,dz] of [[-1.08,0],[1.08,0],[0,-1.08],[0,1.08]]){
+  cylinder(world,x+dx,.34,z+dz,.29,.29,.62,M.chair,16);
+  cylinder(world,x+dx,.68,z+dz,.29,.29,.10,mat(0x536782),16);
+ }
+}
+function ceilingLight(x,z){
+ cylinder(world,x,2.62,z,.055,.055,.45,metal,10);
+ box(world,x,2.36,z,.72,.10,.22,mat(0xfff0c9),false);
+}
+function doorMarker(x,z,rot=0){
+ const g=new THREE.Group();box(g,0,1.05,0,.95,2.1,.07,mat(0x8a6547),false);
+ box(g,0,1.05,.05,.82,1.96,.025,mat(0xc9b69c),false);
+ sphere(g,.32,1.05,.09,.045,mat(0xd6a62b));g.position.set(x,0,z);g.rotation.y=rot;world.add(g);
+}
+
+// Architectural single-floor cutaway v2.4 — zoned, furnished and populated office.
+function partitionRoom(cx,cz,w,d,doorSide='front'){
+  // Three transparent framed walls, with a real opening on the circulation side.
+  glassPartition(cx,cz-d/2,w,.10,2.2,true);
+  glassPartition(cx-w/2,cz,.10,d,2.2,true);
+  glassPartition(cx+w/2,cz,.10,d,2.2,true);
+  if(doorSide!=='front') glassPartition(cx,cz+d/2,w,.10,2.2,true);
+}
+function workstationCluster(title,cx,cz,positions,roomColor=0xe9edf1){
+  zone(cx,cz,positions.length>4?13:10,positions.length>4?8:7,roomColor);
+  label(title,cx,cz-3.0);
+  for(const p of positions) desk(p[0],p[1],p[2]||0);
+  // Glass partitions only around the rear and side edges, keeping sightlines open.
+  partitionRoom(cx,cz,positions.length>4?13:10,positions.length>4?8:7);
+}
+function addPlantWall(x,z,length,alongX=true){
+  for(let i=0;i<Math.floor(length/1.25);i++){
+    const px=alongX?x-length/2+i*1.25:x;
+    const pz=alongX?z:z-length/2+i*1.25;
+    plant(px,pz,.62);
+  }
+}
+function addBookshelf(x,z,rot=0){
+  const g=new THREE.Group();
+  box(g,0,1.0,0,1.8,2,.42,mat(0x75583e));
+  for(let y of [.42,.95,1.48]) box(g,0,y,.23,1.72,.07,.42,mat(0xc6a77e));
+  const colors=[0x34577c,0x9a7658,0x6c8b77,0xc1a35e,0x8d6c83];
+  for(let row=0;row<3;row++)for(let i=0;i<5;i++){
+    const b=box(g,-.68+i*.33,.64+row*.53,.18,.22,.36,.10,mat(colors[(i+row)%colors.length]));
+    b.rotation.z=(i%2?-.05:.04);
+  }
+  g.position.set(x,0,z);g.rotation.y=rot;world.add(g);
+}
+function addReception(){
+  zone(-18,8,5,5,0xe7e2d8);
+  label('RECEPTION',-18,6.2,0x9b784b);
+  box(world,-18,.62,8,3.8,1.15,1.0,mat(0x80684f));
+  box(world,-18,1.23,8,3.9,.12,1.05,mat(0xe7dfd1));
+  plant(-20,9.7,.9);plant(-16,9.7,.9);
+}
+function addMeeting(){
+  zone(-16,12,8,6,0xe4e9ed);label('MEETING ROOM',-16,9.7);
+  partitionRoom(-16,12,8,6);
+  box(world,-16,.78,12,5.3,.15,1.65,M.wood);
+  for(let i=0;i<8;i++){
+    const x=-18.25+(i%4)*1.5,z=i<4?10.65:13.35;
+    box(world,x,.52,z,.62,.85,.62,M.chair);
+    box(world,x,.98,z-.2,.58,.12,.16,mat(0x60748b));
+  }
+  box(world,-16,1.75,9.2,3.1,1.55,.08,M.screen);
+  box(world,-16,1.75,9.14,2.85,1.32,.025,mat(0x527da0),false);
+}
+function addLounge(){
+  zone(-7,12,9,7,0xe8e3d9);label('EXECUTIVE LOUNGE',-7,9.2);
+  sofa(-7,12,4.2);sofa(-7,14.8,3.4);
+  cylinder(world,-7,.48,12,.72,.72,.15,M.wood,32);
+  plant(-10.5,14.8,.9);plant(-3.5,14.8,.9);
+  box(world,-7,.1,16,6,.18,.5,mat(0x6e7e8e));
+}
+function addCanteen(){
+  zone(3,12,10,7,0xe9e0d1);label('CANTEEN & PANTRY',3,9.2);
+  tableSet(.4,12.5);tableSet(5.4,12.5);
+  box(world,3,.62,15.05,7.4,1.1,.72,mat(0x5d6d70));
+  box(world,3,1.2,15.05,7.5,.12,.76,mat(0xe7dfd1));
+  for(let i=0;i<4;i++)box(world,.2+i*1.85,1.34,14.65,.07,.18,.08,metal);
+  plant(-1.5,15.5,.7);plant(7.5,15.5,.7);
+}
+function addPrayer(){
+  zone(13,12,8,7,0xe9e8df);label('MUSHOLLA',13,9.2);
+  partitionRoom(13,12,8,7);
+  for(let i=0;i<5;i++)box(world,11+i*.9,.055,11.3,.72,.07,1.35,mat(0x46658c),false);
+  box(world,13,1.1,15.1,3.2,2.0,.10,mat(0x9c896d));
+  plant(9.8,14.8,.75);plant(16.2,14.8,.75);
+}
+function addRest(){
+  zone(18,4,6,7,0xe8e4dc);label('REST & QUIET ROOM',18,1.4);
+  partitionRoom(18,4,6,7);
+  for(let i=0;i<2;i++){
+    const x=16.5+i*3;
+    box(world,x,.38,4,.92,.58,2.0,M.white);
+    box(world,x,.72,3.55,.92,.12,.82,M.fabric);
+    box(world,x,.98,3.05,.92,.38,.12,M.fabric);
+    box(world,x,.1,4,.08,.2,1.8,metal);
+  }
+  plant(20.2,6.5,.7);
+}
+function addGym(){
+  zone(18,-7,6,8,0xe3e9e4);label('GYM & WELLNESS',18,-10.0);
+  partitionRoom(18,-7,6,8);
+  for(let i=0;i<2;i++){
+    const x=16.5+i*3;
+    box(world,x,.12,-7,1.2,.18,2.3,mat(0x34465b));
+    box(world,x,.72,-7,.42,1.05,.42,dark);
+    cylinder(world,x-.52,.72,-7,.2,.2,.52,metal,16);
+    cylinder(world,x+.52,.72,-7,.2,.2,.52,metal,16);
+  }
+  box(world,19.1,.08,-9.7,1.6,.15,1.5,mat(0x34465b));
+  plant(15,-10,.7);
+}
+// Warm oak floor with inset circulation bands and a low, open cutaway perimeter.
+zone(0,0,42,32,0xf2eee6);
+box(world,0,.105,-16.15,42,.18,.22,frameLight,false);
+box(world,-21.15,.105,0,.22,.18,32,frameLight,false);
+box(world,21.15,.105,0,.22,.18,32,frameLight,false);
+// Windowed rear facade, with realistic mullions and low side cutaway walls.
+box(world,0,1.25,-16.05,41.8,2.5,.16,wall,false);
+for(let i=0;i<9;i++){
+ const x=-19.2+i*4.8;
+ box(world,x,1.45,-15.94,4.25,2.05,.045,glass,false);
+ for(const dx of [-2.1,0,2.1])box(world,x+dx,1.45,-15.88,.055,2.08,.075,frame,false);
+ box(world,x,2.5,-15.88,4.35,.08,.09,frameLight,false);
+ box(world,x,.42,-15.88,4.35,.08,.09,frameLight,false);
+}
+box(world,-21.0,.8,0,.14,1.6,31,wall,false);
+box(world,21.0,.62,0,.14,1.24,31,wall,false);
+box(world,0,.35,16.0,42,.7,.14,wall,false);
+// Work departments: all 14 agents have a dedicated workstation.
+const deskPos=[
+ [-16,-8,0],[-12,-8,0],[-8,-8,0],[-4,-8,0], // research / quality
+ [1,-8,0],[5,-8,0],[9,-8,0],              // marketing
+ [-16,1,0],[-12,1,0],[-8,1,0],[-4,1,0],     // creative
+ [2,1,0],[7,1,0],[12,1,0]                 // operations / BI
+];
+const characters=[];
+workstationCluster('RESEARCH & QUALITY',-10,-8,deskPos.slice(0,4),0xe8edf0);
+workstationCluster('MARKETING & STRATEGY',5,-8,deskPos.slice(4,7),0xe9e4db);
+workstationCluster('CREATIVE STUDIO',-10,1,deskPos.slice(7,11),0xe9e6df);
+workstationCluster('BUSINESS SUPPORT & BI',7,1,deskPos.slice(11,14),0xe6ece8);
+addReception();addMeeting();addLounge();addCanteen();addPrayer();addRest();addGym();
+// Shared central collaboration island and presentation wall.
+zone(1,7.7,13,3.2,0xe5e9e7);label('COLLABORATION HUB',1,6.5);
+box(world,1,.75,7.8,7.2,.14,1.35,M.wood);
+for(let i=0;i<6;i++){
+ const x=-2.0+i*1.2;
+ box(world,x,.48,6.7,.55,.72,.55,M.chair);
+ box(world,x,.48,8.9,.55,.72,.55,M.chair);
+}
+box(world,1,1.55,5.8,5.5,1.3,.08,M.screen);
+addBookshelf(-20,-1,0);addBookshelf(19,-1,Math.PI);
+addPlantWall(-19,-13,8,true);addPlantWall(19,9,5,false);
+for(const [x,z] of [[-20,5],[-14,5],[-2,-13],[10,-13],[20,10],[-20,14],[9,15]])plant(x,z,.85);
+// Lighting: warm suspended fixtures and perimeter downlights.
+for(let x=-16;x<=16;x+=8){
+  cylinder(world,x,2.72,-13.8,.035,.035,.45,metal,10);
+  cylinder(world,x,2.48,-13.8,.32,.32,.10,mat(0xffedc7),24);
+}
+for(let x=-15;x<=15;x+=5)ceilingLight(x,4.4);
+// Art panels, indoor planters, reception details and floor inlays.
+for(let i=0;i<4;i++){
+ box(world,-18+i*1.25,1.5,-15.78,.82,1.05,.06,mat([0x9caa9a,0xb89a73,0x6f8793,0xd5c7aa][i]),false);
+ box(world,-18+i*1.25,1.5,-15.73,.68,.88,.025,mat(0xf1e9d9),false);
+}
+for(let i=0;i<6;i++){
+ const x=-17+i*6.8;
+ box(world,x,.04,5.5,1.2,.08,.12,mat(0xc8bda9),false);
+}
+function humanMaterial(color){return new THREE.MeshStandardMaterial({color,roughness:.82});}
+function makeCharacter(agent,pos){
+ const root=new THREE.Group();root.position.set(pos[0],0,pos[1]);root.userData.agent=agent;world.add(root);
+ const rig=new THREE.Group();root.add(rig);
+ const skin=humanMaterial(agent.gender==='female'?0xd8a987:0xc99573);
+ const shirt=humanMaterial(agent.color||0x315b9d), trousers=humanMaterial(0x26364b);
+ const hair=humanMaterial(agent.gender==='female'?0x382a26:0x292522);
+ const joint=(parent,x,y,z,r,material,scale=[1,1,1])=>{
+   const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);
+   m.position.set(x,y,z);m.scale.set(...scale);m.castShadow=true;parent.add(m);return m;
+ };
+ const torso= new THREE.Mesh(new THREE.CapsuleGeometry(.28,.52,5,10),shirt);torso.position.y=1.12;torso.castShadow=true;rig.add(torso);
+ const head= new THREE.Group();head.position.set(0,1.72,0);rig.add(head);
+ joint(head,0,0,0,.23,skin,[.86,1.05,.9]);
+ if(agent.gender==='female'){
+   const hijab=humanMaterial(agent.code==='EIKONA'?0x8b7186:0x536c91);
+   joint(head,0,-.03,-.035,.27,hijab,[1.05,1.15,1.02]);
+   joint(head,0,-.16,.08,.23,hijab,[1.02,.55,.95]);
+ }else{
+   joint(head,0,.12,-.045,.235,hair,[1.02,.55,1.0]);
+   joint(head,0,.01,.16,.035,hair,[1,.65,.6]);
+ }
+ const limb=(x,y,z,len,r,material)=>{
+   const pivot=new THREE.Group();pivot.position.set(x,y,z);rig.add(pivot);
+   const mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,4,8),material);
+   mesh.position.y=-len*.43;mesh.castShadow=true;pivot.add(mesh);return pivot;
+ };
+ const armL=limb(-.34,1.36,0,.52,.095,skin),armR=limb(.34,1.36,0,.52,.095,skin);
+ const legL=limb(-.14,.72,0,.55,.11,trousers),legR=limb(.14,.72,0,.55,.11,trousers);
+ for(const x of [-.14,.14])joint(rig,x,.12,.06,.11,mat(0x303b49),[.9,.55,1.5]);
+ // Subtle face details.
+ const eyeMat=mat(0x252525);
+ joint(head,-.075,.025,.198,.025,eyeMat,[.8,.8,.5]);joint(head,.075,.025,.198,.025,eyeMat,[.8,.8,.5]);
+ // Desk is the actual assigned workstation; avatar begins seated there.
+ const deskIndex=agent.index%deskPos.length,dp=deskPos[deskIndex];
+ root.position.set(dp[0]-1.2,0,dp[1]+.3);
+ root.rotation.y=Math.PI/2;
+ const c={agent,root,rig,head,armL,armR,legL,legR,desk:new THREE.Vector3(dp[0]-1.2,0,dp[1]+.3),target:new THREE.Vector3(dp[0]-1.2,0,dp[1]+.3),mode:'idle',routineTarget:'desk',walkT:0,phase:agent.index*.7};
+ characters.push(c);
+ return c;
+}
+agents.forEach((a,i)=>{a.index=i;makeCharacter(a,deskPos[i%deskPos.length]);});
+function syncCharacters(){for(const c of characters){const a=c.agent,t=a.task,s=a.status;if(t&&['in_progress','assigned'].includes(s)){c.target.copy(c.desk);c.mode=s==='assigned'?'walk':'work';}else if(s==='review'){c.target.copy(c.desk);c.mode='review'}else if(s==='blocked'){c.target.set(0,0,-10);c.mode='blocked'}else if(s==='completed'){c.target.copy(c.desk);c.mode='complete'}else{const r=a.routine||'desk';const p=roomPoints[r]||c.desk;c.target.copy(p);c.mode=r==='desk'?'idle':r}}}
+function walkTo(c,dt){const dx=c.target.x-c.root.position.x,dz=c.target.z-c.root.position.z,dist=Math.hypot(dx,dz);if(dist>.12){const step=Math.min(dist,dt*2.5);c.root.position.x+=dx/dist*step;c.root.position.z+=dz/dist*step;c.root.rotation.y=Math.atan2(dx,dz);c.walkT+=dt*9;return true}return false}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;controls.update();for(const c of characters){const moving=walkTo(c,dt),phase=t+c.phase;if(moving){c.rig.position.y=Math.abs(Math.sin(c.walkT))*0.07;c.legL.rotation.x=Math.sin(c.walkT)*.65;c.legR.rotation.x=-Math.sin(c.walkT)*.65;c.armL.rotation.x=-Math.sin(c.walkT)*.38;c.armR.rotation.x=Math.sin(c.walkT)*.38;c.armL.rotation.z=.12;c.armR.rotation.z=-.12}else{c.rig.position.y=Math.sin(phase*2)*.012;c.legL.rotation.x=0;c.legR.rotation.x=0;c.armL.rotation.z=0;c.armR.rotation.z=0;if(c.mode==='work'){c.rig.rotation.x=.08;c.armL.rotation.x=-1.05+Math.sin(phase*18)*.12;c.armR.rotation.x=-1.05+Math.sin(phase*18+1.5)*.12;c.armL.rotation.z=.12;c.armR.rotation.z=-.12;c.head.rotation.x=.06+Math.sin(phase*2)*.025}else if(c.mode==='review'){c.rig.rotation.x=0;c.armL.rotation.x=-.6;c.armR.rotation.x=-.7;c.head.rotation.x=-.08}else if(c.mode==='blocked'){c.rig.rotation.x=.12;c.armL.rotation.z=.45;c.armR.rotation.z=-.45;c.head.rotation.z=Math.sin(phase*2)*.08}else if(c.mode==='gym'){c.rig.rotation.x=0;c.armL.rotation.x=-.5+Math.sin(phase*5)*.7;c.armR.rotation.x=-.5-Math.sin(phase*5)*.7;c.legL.rotation.x=Math.sin(phase*5)*.15;c.legR.rotation.x=-Math.sin(phase*5)*.15}else if(c.mode==='sleep'){c.rig.rotation.x=.7;c.head.rotation.x=.4;c.armL.rotation.x=-.2;c.armR.rotation.x=-.2}else if(c.mode==='lounge'){c.rig.rotation.x=-.15;c.armL.rotation.x=-.4;c.armR.rotation.x=-.4}else if(c.mode==='dining'){c.armL.rotation.x=-.9+Math.sin(phase*3)*.08;c.armR.rotation.x=-.9+Math.sin(phase*3)*.08}else{c.rig.rotation.x=0;c.armL.rotation.x=-.15+Math.sin(phase)*.03;c.armR.rotation.x=-.15+Math.sin(phase+1)*.03}}}
+renderer.render(scene,camera)}
+clock=new THREE.Clock();function resize(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();animate();
+canvas.addEventListener('pointerdown',e=>{const rect=canvas.getBoundingClientRect(),mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1),ray=new THREE.Raycaster();ray.setFromCamera(mouse,camera);const hits=ray.intersectObjects(characters.map(c=>c.root),true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.agent)o=o.parent;if(o?.userData.agent)selectAgent(o.userData.agent.code)}});
+function openInstruction(){ $('instruction-modal').classList.add('show') }
+</script>
+</body></html>

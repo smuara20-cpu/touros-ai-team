@@ -1,0 +1,31 @@
+{
+  "edition": "TOUROS VIRTUAL HQ \u2014 SIMS-STYLE ENTERPRISE EDITION",
+  "patch": "v1",
+  "strategy": "additive-overlay",
+  "source_archive": "TOUROS-AI-TEAM-FULL-SOURCE.zip",
+  "original_source_modified": false,
+  "database_migrations": [],
+  "paid_dependencies_added": [],
+  "new_files": [
+    "apps/hermes3d/src/features/touros-virtual-hq/types.ts",
+    "apps/hermes3d/src/features/touros-virtual-hq/runtimeClient.ts",
+    "apps/hermes3d/src/features/touros-virtual-hq/useTourosRuntime.ts",
+    "apps/hermes3d/src/features/touros-virtual-hq/components/AgentActivityBubble.tsx",
+    "apps/hermes3d/src/features/touros-virtual-hq/components/AgentInteractionPanel.tsx",
+    "apps/hermes3d/src/features/touros-virtual-hq/components/NotificationCenter.tsx",
+    "apps/hermes3d/src/features/touros-virtual-hq/components/TourosVirtualHQOverlay.tsx",
+    "apps/hermes3d/src/features/touros-virtual-hq/tourosVirtualHQ.css",
+    "docs/TOUROS-VIRTUAL-HQ-SIMS-STYLE-UPDATE-v1.md"
+  ],
+  "integration_status": {
+    "runtime_rest_polling_client": "implemented in patch; requires mounting",
+    "activity_bubble": "implemented in patch; requires mounting",
+    "agent_interaction_panel": "implemented in patch; requires mounting",
+    "notification_center": "implemented in patch; requires mounting",
+    "14_agent_roster": "already present in source archive; UI mapping requires runtime field alignment",
+    "quaternius_3d_avatars": "loader exists in source; not mounted into active scene",
+    "full_sims_style_office_rebuild": "not included in this patch",
+    "production_archon_authentication": "not included; simulation only",
+    "2d_fallback": "existing app capability requires validation; not modified here"
+  }
+}

@@ -1,0 +1,318 @@
+TOUROS JWT & TENANT CONTEXT AUDIT
+Generated: 2026-12-09T10:21:51.7144092+07:00
+
+==========================================
+FILE: \apps\api\app\auth.py
+==========================================
+[LINE 2] import jwt
+[LINE 3] from jwt import PyJWKClient
+[LINE 5] from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+[LINE 8] bearer = HTTPBearer(auto_error=True)
+[LINE 11] def jwks_client():
+[LINE 12] if not settings.supabase_url:
+[LINE 13] raise RuntimeError("SUPABASE_URL is not configured")
+[LINE 14] return PyJWKClient(f"{settings.supabase_url.rstrip('/')}/auth/v1/.well-known/jwks.json")
+[LINE 16] def current_user(credentials: HTTPAuthorizationCredentials = Depends(bearer)):
+[LINE 19] signing_key = jwks_client().get_signing_key_from_jwt(token)
+[LINE 20] issuer = settings.supabase_jwt_issuer or f"{settings.supabase_url.rstrip('/')}/auth/v1"
+[LINE 21] claims = jwt.decode(
+[LINE 25] audience=settings.supabase_jwt_audience,
+[LINE 26] issuer=issuer,
+[LINE 27] options={"require": ["exp", "iat", "sub", "iss", "aud"]},
+[LINE 29] return {"user_id": claims["sub"], "claims": claims}
+[LINE 31] raise HTTPException(status_code=401, detail="Invalid or expired access token")
+
+==========================================
+FILE: \apps\api\app\config.py
+==========================================
+[LINE 9] supabase_url: str | None = None
+[LINE 10] supabase_jwt_issuer: str | None = None
+[LINE 11] supabase_jwt_audience: str = "authenticated"
+
+==========================================
+FILE: \apps\api\app\main.py
+==========================================
+[LINE 9] from .auth import current_user
+[LINE 29] allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
+[LINE 37] def get_orchestrator(user=Depends(current_user)):
+[LINE 41] def list_agents(user=Depends(current_user)):
+[LINE 45] def get_agent(agent_code: str, user=Depends(current_user)):
+[LINE 55] "select tenant_id from public.tenant_members where user_id = %s limit 1",
+[LINE 67] def create_task(payload: TaskCreate, user=Depends(current_user), request_id: str | None = Header(default=None, alias="X-Request-ID")):
+[LINE 71] tenant_id = tenant_for_user(user["user_id"])
+[LINE 76] (tenant_id, title, description, assigned_agent_id, created_by, priority, requires_human_approval)
+[LINE 80] (tenant_id, payload.title, payload.description, user["user_id"],
+[LINE 87] (tenant_id, actor_user_id, event_type, resource_type, resource_id, request_id, details)
+[LINE 89] (tenant_id, user["user_id"], str(row[0]), request_id,
+[LINE 104] def list_tasks(user=Depends(current_user)):
+[LINE 105] tenant_id = tenant_for_user(user["user_id"])
+[LINE 111] where t.tenant_id = %s order by t.created_at desc limit 100""",
+[LINE 112] (tenant_id,),
+
+==========================================
+FILE: \apps\api\app\registry.py
+==========================================
+[LINE 2] # Sophia is exposed separately as orchestrator; Archon is a human CEO, not an AI agent.
+[LINE 4] {'code': 'EREUNA', 'name': 'Ereuna', 'role': 'AI Research Intelligence', 'department': 'marketing', 'reports_to': 'LOGOS', 'gender': 'female', 'name_meaning': 'Research or investigation; modern Greek ereuna', 'responsibilities': 'Researches markets, competitors, trends, audiences and business opportunities.', 'capabilities': ['market_research', 'competitor_analysis', 'trend_analysis', 'consumer_insights']},
+[LINE 11] {'code': 'RIFQ', 'name': 'Rifq', 'role': 'AI Customer Experience', 'department': 'customer_experience', 'reports_to': 'SOPHIA', 'gender': 'male', 'name_meaning': 'Gentleness, kindness and considerate care; Arabic rifq', 'responsibilities': 'Supports customers and pilgrims, answers questions, provides education and escalates complaints.', 'capabilities': ['customer_support', 'faq', 'customer_education', 'service_escalation']},
+[LINE 14] {'code': 'BAYAN', 'name': 'Bayan', 'role': 'AI Content Strategist', 'department': 'marketing', 'reports_to': 'LOGOS', 'gender': 'female', 'name_meaning': 'Clarification, explanation or clear expression; Arabic bayan', 'responsibilities': 'Plans content strategy, copywriting, scripts, storytelling and editorial calendars.', 'capabilities': ['content_strategy', 'copywriting', 'scripts', 'storytelling', 'editorial_calendar']},
+
+==========================================
+FILE: \tests\test_approved_roster.py
+==========================================
+[LINE 34] expected = [
+[LINE 38] assert [agent["code"] for agent in data["specialists"]] == expected
+[LINE 39] assert data["organization"]["approved_final_roster_order"] == ["ARCHON", "SOPHIA"] + expected
+[LINE 43] expected = {
+[LINE 51] "RIFQ": ("Rifq", "AI Customer Experience"),
+[LINE 59] assert actual == expected
+
+==========================================
+FILE: \database\migrations\001_core.sql
+==========================================
+[LINE 2] -- Apply in Supabase SQL editor or via Supabase CLI migration workflow.
+[LINE 13] create table if not exists public.tenant_members (
+[LINE 14] tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 18] primary key (tenant_id, user_id)
+[LINE 38] tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 54] create index if not exists tasks_tenant_status_idx on public.tasks(tenant_id, status, created_at desc);
+[LINE 59] tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 79] tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 83] status text not null default 'pending' check (status in ('pending','approved','rejected','expired')),
+[LINE 92] tenant_id uuid references public.tenants(id) on delete cascade,
+[LINE 103] create index if not exists audit_events_tenant_created_idx on public.audit_events(tenant_id, created_at desc);
+[LINE 106] create or replace function public.is_tenant_member(target_tenant uuid)
+[LINE 114] select 1 from public.tenant_members tm
+[LINE 115] where tm.tenant_id = target_tenant and tm.user_id = auth.uid()
+[LINE 119] revoke all on function public.is_tenant_member(uuid) from public;
+[LINE 120] grant execute on function public.is_tenant_member(uuid) to authenticated;
+[LINE 123] alter table public.tenant_members enable row level security;
+[LINE 131] for select to authenticated using (public.is_tenant_member(id));
+[LINE 133] create policy "members can read tenant membership" on public.tenant_members
+[LINE 134] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 141] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 143] for insert to authenticated with check (public.is_tenant_member(tenant_id));
+[LINE 145] for update to authenticated using (public.is_tenant_member(tenant_id))
+[LINE 146] with check (public.is_tenant_member(tenant_id));
+[LINE 149] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 151] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 153] for select to authenticated using (public.is_tenant_member(tenant_id));
+
+==========================================
+FILE: \database\migrations\002_seed_agents.sql
+==========================================
+[LINE 14] ('FARA','Fara','AI Customer Experience','customer_experience','MAYA','specialist','["customer_support","faq","service_escalation"]'::jsonb),
+[LINE 27] -- Publication approval policy: no content can be uploaded/published without explicit CEO approval.
+[LINE 30] tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 49] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 51] for insert to authenticated with check (public.is_tenant_member(tenant_id));
+[LINE 53] -- endpoint after verifying an explicit CEO approval record and approved content version.
+
+==========================================
+FILE: \database\migrations\003_touros_approved_roster.sql
+==========================================
+[LINE 14] ('EREUNA','Ereuna','AI Research Intelligence','marketing','LOGOS','specialist','["market_research", "competitor_analysis", "trend_analysis", "consumer_insights"]'::jsonb,'female','Research or investigation; modern Greek ereuna','Researches markets, competitors, trends, audiences and business opportunities.'),
+[LINE 20] ('BAYAN','Bayan','AI Content Strategist','marketing','LOGOS','specialist','["content_strategy", "copywriting", "scripts", "storytelling", "editorial_calendar"]'::jsonb,'female','Clarification, explanation or clear expression; Arabic bayan','Plans content strategy, copywriting, scripts, storytelling and editorial calendars.'),
+[LINE 22] ('RIFQ','Rifq','AI Customer Experience','customer_experience','SOPHIA','specialist','["customer_support", "faq", "customer_education", "service_escalation"]'::jsonb,'male','Gentleness, kindness and considerate care; Arabic rifq','Supports customers and pilgrims, answers questions, provides education and escalates complaints.'),
+
+==========================================
+FILE: \database\migrations\004_kpi_framework.sql
+==========================================
+[LINE 26] tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 38] unique (tenant_id, kpi_definition_id, period_start, period_end)
+[LINE 43] tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 63] on public.kpi_baselines(tenant_id, period_start desc);
+[LINE 65] on public.kpi_observations(tenant_id, period_start desc);
+[LINE 76] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 78] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 89] ('EREUNA_INSIGHT_ACCEPTANCE','EREUNA','marketing','Research insight acceptance','Proporsi insight yang diterima Logos/Archon untuk digunakan.','accepted actionable insights / insights submitted * 100','percent','monthly','research tasks and review decisions'),
+[LINE 90] ('BAYAN_CONTENT_OUTPUT','BAYAN','marketing','Content output','Jumlah draft konten yang diserahkan sesuai brief.','count of eligible content drafts submitted','count','weekly','content_items and task records'),
+[LINE 104] ('RIFQ_FIRST_RESPONSE','RIFQ','customer_experience','First response time','Median waktu dari pesan masuk hingga respons pertama yang memenuhi standar.','median(first qualifying response timestamp - inbound timestamp)','minutes','weekly','WhatsApp/customer service conversation logs'),
+[LINE 105] ('RIFQ_RESOLUTION_RATE','RIFQ','customer_experience','Resolution rate','Proporsi kasus yang diselesaikan dan dikonfirmasi sesuai kebijakan.','resolved eligible cases / eligible cases closed * 100','percent','monthly','customer service case records'),
+
+==========================================
+FILE: \agents\customer_experience\rifq\agent.yaml
+==========================================
+[LINE 3] role: "AI Customer Experience"
+[LINE 4] department: "customer_experience"
+
+==========================================
+FILE: \agents\marketing\bayan\agent.yaml
+==========================================
+[LINE 7] name_meaning: "Clarification, explanation or clear expression; Arabic bayan"
+
+==========================================
+FILE: \agents\marketing\ereuna\agent.yaml
+==========================================
+[LINE 8] responsibilities: "Researches markets, competitors, trends, audiences and business opportunities."
+
+==========================================
+FILE: \contracts\openapi.yaml
+==========================================
+[LINE 43] - bearerAuth: []
+[LINE 65] bearerAuth:
+[LINE 67] scheme: bearer
+[LINE 68] bearerFormat: JWT
+
+==========================================
+FILE: \database\seeds\agents.json
+==========================================
+[LINE 28] "responsibilities": "Researches markets, competitors, trends, audiences and business opportunities.",
+[LINE 143] "role": "AI Customer Experience",
+[LINE 144] "department": "customer_experience",
+[LINE 199] "name_meaning": "Clarification, explanation or clear expression; Arabic bayan",
+[LINE 264] "approval_rule": "Content publication and consequential financial/business actions require explicit approval by an authorized human.",
+
+==========================================
+FILE: \README.md
+==========================================
+[LINE 20] - Rifq — Customer Experience
+[LINE 42] 5. Multi-Tenant Ready with tenant isolation and authorization
+[LINE 47] the FastAPI backend, Supabase migrations, seed registry, OpenAPI contract,
+[LINE 53] - Database/auth: Supabase PostgreSQL + Supabase Auth
+[LINE 57] - Android client: a subsequent Flutter/Android Studio implementation; not
+[LINE 74] - Content publication requires explicit human approval; silence is never approval.
+[LINE 78] - Any paid API, hosting upgrade, domain, subscription, purchase or payment
+[LINE 79] requires separate prior explicit approval.
+[LINE 80] - Never expose Supabase service-role keys or provider secrets in frontend or
+
+==========================================
+FILE: \agents\customer_experience\README.md
+==========================================
+[LINE 1] # Rifq — Customer Experience
+
+==========================================
+FILE: \agents\marketing\README.md
+==========================================
+[LINE 6] All marketing work follows SOP-03. Publishing requires explicit human approval.
+
+==========================================
+FILE: \docs\api-contract.md
+==========================================
+[LINE 16] All tenant-scoped endpoints derive tenant membership from verified identity and server-side membership records, never from a client-supplied tenant_id.
+
+==========================================
+FILE: \docs\architecture.md
+==========================================
+[LINE 9] - PostgreSQL: Supabase managed database target.
+[LINE 10] - Supabase Auth: user identity and JWT issuer.
+[LINE 16] Archon -> Sophia -> Logos (marketing) or business-support specialist -> review/QC -> explicit human approval when required. Publication and consequential actions are never authorized by silence.
+
+==========================================
+FILE: \docs\core-system-blueprint.md
+==========================================
+[LINE 11] 3. **Human-in-the-Loop:** publication, financial actions, price changes, final bookings, refunds, sensitive mutations and regulated Hajj/Umrah determinations require explicit human approval or authorized staff verification.
+[LINE 22] - CRM, lead lifecycle and customer experience
+[LINE 30] Every task must have a stable ID, tenant, origin/instruction reference, title, objective, source references, owner, assigned agent, deadline, priority, status, required approvals, output references and timestamps. All agent-to-agent delegation must be represented as a task/subtask or controlled result handoff. Status transitions must be validated server-side and audited.
+[LINE 38] 1. Core database and tenant-safe authorization
+[LINE 44] 7. CRM and customer-experience workflows
+[LINE 53] No production or customer-data use until JWT verification, RLS/tenant isolation, database grants, audit completeness, backup/restore, secret handling, rate limits, monitoring, failure recovery and human-approval enforcement have been tested. No paid API, hosting, domain, subscription or upgrade is activated without Archon's prior explicit approval.
+
+==========================================
+FILE: \docs\final-roster.md
+==========================================
+[LINE 7] | 3 | **Ereuna** | Research Intelligence | Researches markets, competitors, trends, audiences and business opportunities. |
+[LINE 14] | 10 | **Rifq** | Customer Experience | Supports customers and pilgrims, answers questions, provides education and escalates complaints. |
+
+==========================================
+FILE: \docs\implementation-roadmap.md
+==========================================
+[LINE 16] trial requires separate explicit approval before activation.
+
+==========================================
+FILE: \docs\kpi-framework.md
+==========================================
+[LINE 18] | Ereuna | Insight acceptance | Accepted actionable insights / insights submitted × 100 | Monthly | Research tasks and review decisions |
+[LINE 19] | Bayan — Content Strategist | Content output | Count of eligible content drafts submitted | Weekly | Content records and task records |
+[LINE 33] | Rifq — Customer Experience | First response time | Median qualifying first-response time | Weekly | Customer service conversation logs |
+
+==========================================
+FILE: \docs\legacy-name-mapping.md
+==========================================
+[LINE 15] | Fara — Customer Experience | Rifq |
+
+==========================================
+FILE: \docs\phase-1-acceptance.md
+==========================================
+[LINE 13] - [ ] Apply migrations 001, 002 and 003 to a disposable Supabase project.
+[LINE 18] - [ ] Content cannot transition to published without explicit CEO approval.
+[LINE 21] - [ ] Supabase JWT validation is configured and tested against the intended project.
+[LINE 22] - [ ] API derives tenant_id from verified membership, never client input.
+
+==========================================
+FILE: \docs\repository-structure.md
+==========================================
+[LINE 22] ¦   +-- customer_experience/         # Rifq
+
+==========================================
+FILE: \docs\security.md
+==========================================
+[LINE 3] 1. Authentication: verify Supabase JWT signature, issuer, audience, expiry and subject.
+[LINE 4] 2. Authorization: RBAC by tenant membership and role; enforce in API and database RLS.
+[LINE 5] 3. Tenant isolation: every tenant-owned row has tenant_id; never trust client-supplied tenant_id.
+[LINE 6] 4. Secrets: use cloud secret manager; rotate API keys; never expose service-role or model keys.
+
+==========================================
+FILE: \docs\sop-operating-model.md
+==========================================
+[LINE 6] All work enters through Archon ? Sophia. Sophia defines the objective, creates durable tasks/subtasks, assigns the appropriate agent, tracks deadlines and status, reviews outputs, requests revisions and reports the final result to Archon. Required task fields: task ID, tenant, instruction/source references, owner, assigned agent, deadline, priority, status, output reference and approval requirements.
+[LINE 14] Logos leads the Marketing Department. Ereuna researches; Bayan plans and writes content; Nibras performs factual, quality, brand, safety and compliance checks; Zayyan creates graphic assets; Siraj produces video; Eikona plans social distribution; Nami manages digital marketing (SEO, SEM, GEO, AEO and campaigns). Brand palette: Royal Blue #143890, Deep Navy #0B1F50, Secondary Blue #2453A6, Premium Gold #D6A62B, Champagne Gold #E7C987, Pure White #FFFFFF, Warm Ivory #FFF9F0. Content publication requires explicit human approval; silence is never approval.
+[LINE 17] Proodos owns CRM and lead qualification; Rifq owns customer experience and FAQ support. Lead sources include social, ads, website and WhatsApp. Lead stages: New Lead, Interested, Qualified, Hot Prospect, Negotiation, Booking, Paid, Lost and Follow-up. Follow-up must honor customer communication preferences and applicable consent. Serious prospects are handed to human sales staff.
+[LINE 23] Mizan supports transaction recording, payment monitoring, reminders, receivables, settlement and revenue/cost reporting. AI cannot change bank details, assert receipt without authoritative evidence, issue refunds or transfer funds without human authorization.
+
+==========================================
+FILE: \integrations\README.md
+==========================================
+[LINE 5] requires explicit credentials, scopes, privacy review and governance controls.
+
+==========================================
+FILE: \tests\README.md
+==========================================
+[LINE 3] Test coverage is expanded in implementation phases. Run the API and database
+
+==========================================
+FILE: \TOUROS_RLS_AUDIT.txt
+==========================================
+[LINE 7] [LINE 14]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 8] [LINE 18]   primary key (tenant_id, user_id)
+[LINE 9] [LINE 38]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 10] [LINE 54] create index if not exists tasks_tenant_status_idx on public.tasks(tenant_id, status, created_at desc);
+[LINE 11] [LINE 59]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 12] [LINE 79]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 13] [LINE 92]   tenant_id uuid references public.tenants(id) on delete cascade,
+[LINE 14] [LINE 103] create index if not exists audit_events_tenant_created_idx on public.audit_events(tenant_id, created_at desc);
+[LINE 16] [LINE 106] create or replace function public.is_tenant_member(target_tenant uuid)
+[LINE 19] [LINE 115]     where tm.tenant_id = target_tenant and tm.user_id = auth.uid()
+[LINE 20] [LINE 119] revoke all on function public.is_tenant_member(uuid) from public;
+[LINE 21] [LINE 120] grant execute on function public.is_tenant_member(uuid) to authenticated;
+[LINE 23] [LINE 123] alter table public.tenant_members enable row level security;
+[LINE 30] [LINE 131] for select to authenticated using (public.is_tenant_member(id));
+[LINE 31] [LINE 133] create policy "members can read tenant membership" on public.tenant_members
+[LINE 32] [LINE 134] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 35] [LINE 141] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 37] [LINE 143] for insert to authenticated with check (public.is_tenant_member(tenant_id));
+[LINE 39] [LINE 145] for update to authenticated using (public.is_tenant_member(tenant_id))
+[LINE 40] [LINE 146] with check (public.is_tenant_member(tenant_id));
+[LINE 42] [LINE 149] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 44] [LINE 151] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 46] [LINE 153] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 51] [LINE 30]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 54] [LINE 49] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 56] [LINE 51] for insert to authenticated with check (public.is_tenant_member(tenant_id));
+[LINE 65] [LINE 26]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 66] [LINE 38]   unique (tenant_id, kpi_definition_id, period_start, period_end)
+[LINE 67] [LINE 43]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 68] [LINE 63]   on public.kpi_baselines(tenant_id, period_start desc);
+[LINE 69] [LINE 65]   on public.kpi_observations(tenant_id, period_start desc);
+[LINE 75] [LINE 76] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 77] [LINE 78] for select to authenticated using (public.is_tenant_member(tenant_id));
+
+==========================================
+FILE: \apps\api\requirements.txt
+==========================================
+[LINE 6] PyJWT[crypto]>=2.9,<3
+
+AUDIT COMPLETE
+Database connection: NOT USED
+SQL executed: NO
+Source modified: NO

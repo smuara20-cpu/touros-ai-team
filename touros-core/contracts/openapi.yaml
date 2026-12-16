@@ -1,0 +1,68 @@
+openapi: 3.1.0
+info:
+  title: TOUROS AI TEAM API
+  version: 1.0.0
+  description: Phase 1 API contract for orchestrator, specialist registry and tasks.
+servers:
+  - url: https://api.example.com
+paths:
+  /health:
+    get:
+      security: []
+      summary: Service health
+      responses:
+        "200":
+          description: Healthy
+  /api/v1/orchestrator:
+    get:
+      summary: Get Sophia orchestrator profile
+      responses:
+        "200":
+          description: Orchestrator profile
+  /api/v1/agents:
+    get:
+      summary: List 13 specialist agents (Logos + 12 other specialists)
+      responses:
+        "200":
+          description: Agent registry
+  /api/v1/agents/{agent_code}:
+    get:
+      summary: Get one specialist profile
+      parameters:
+        - in: path
+          name: agent_code
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Agent profile }
+        "404": { description: Agent not found }
+  /api/v1/tasks:
+    post:
+      summary: Create a tenant-scoped task
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, description, assigned_agent_code]
+              properties:
+                title: { type: string, maxLength: 200 }
+                description: { type: string, maxLength: 10000 }
+                assigned_agent_code: { type: string }
+                priority: { type: string, enum: [low, normal, high, urgent] }
+                requires_human_approval: { type: boolean, default: true }
+      responses:
+        "202": { description: Task accepted }
+        "401": { description: Missing or invalid token }
+        "403": { description: Tenant access denied }
+        "422": { description: Invalid task or agent }
+        "503": { description: Database unavailable }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

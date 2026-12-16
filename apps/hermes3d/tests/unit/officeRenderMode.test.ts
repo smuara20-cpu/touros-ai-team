@@ -1,0 +1,51 @@
+import { beforeEach, describe, expect, it } from "vitest";
+
+import {
+  isOfficeRenderMode,
+  loadStoredOfficeRenderMode,
+  OFFICE_RENDER_MODE_STORAGE_KEY,
+  resolveInitialOfficeRenderMode,
+  saveOfficeRenderMode,
+} from "@/features/office/renderMode";
+
+describe("officeRenderMode", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it("validates render mode values", () => {
+    expect(isOfficeRenderMode("3d")).toBe(true);
+    expect(isOfficeRenderMode("2d")).toBe(true);
+    expect(isOfficeRenderMode("vr")).toBe(false);
+    expect(isOfficeRenderMode(null)).toBe(false);
+  });
+
+  it("returns null when nothing was stored", () => {
+    expect(loadStoredOfficeRenderMode()).toBeNull();
+  });
+
+  it("round-trips the stored preference", () => {
+    saveOfficeRenderMode("2d");
+    expect(window.localStorage.getItem(OFFICE_RENDER_MODE_STORAGE_KEY)).toBe("2d");
+    expect(loadStoredOfficeRenderMode()).toBe("2d");
+    saveOfficeRenderMode("3d");
+    expect(loadStoredOfficeRenderMode()).toBe("3d");
+  });
+
+  it("ignores corrupt stored values", () => {
+    window.localStorage.setItem(OFFICE_RENDER_MODE_STORAGE_KEY, "banana");
+    expect(loadStoredOfficeRenderMode()).toBeNull();
+  });
+
+  it("prefers the explicit user choice over hardware detection", () => {
+    saveOfficeRenderMode("3d");
+    expect(resolveInitialOfficeRenderMode()).toBe("3d");
+    saveOfficeRenderMode("2d");
+    expect(resolveInitialOfficeRenderMode()).toBe("2d");
+  });
+
+  it("defaults to the immersive 3d office when the user never chose (TOUROS Sims-style)", () => {
+    // TOUROS visual direction: 3d is the primary experience; 2d stays a manual fallback.
+    expect(resolveInitialOfficeRenderMode()).toBe("3d");
+  });
+});

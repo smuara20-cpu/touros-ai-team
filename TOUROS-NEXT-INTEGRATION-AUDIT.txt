@@ -1,0 +1,761 @@
+
+========== .\apps\hermes3d\src\features\office\screens\OfficeScreen.tsx [4500-4660] ==========
+4500:             />
+4501:           </div>
+4502:         </div>
+4503:       ) : null}
+4504:       <section className="relative h-full min-h-0 min-w-0 overflow-hidden">
+4505:         {!officeSceneReady ? (
+4506:         <div
+4507:           className="flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_center,#1c1208_0%,#0d0804_70%)]"
+4508:           aria-hidden
+4509:         >
+4510:           <p className="select-none font-mono text-xs tracking-[0.4em] text-amber-100/25">
+4511:             HERMES3D
+4512:           </p>
+4513:         </div>
+4514:         ) : officeRenderMode === "2d" ? (
+4515:         <PixelOffice2D
+4516:           agents={allVisibleAgents}
+4517:           animationState={officeAnimationState}
+4518:           streamingTextByAgentId={streamingTextByAgentId}
+4519:           renderMode={officeRenderMode}
+4520:           onRenderModeChange={handleOfficeRenderModeChange}
+4521:           onAgentChatSelect={(agentId) => {
+4522:             handleOpenAgentChat(agentId);
+4523:           }}
+4524:           onAddAgent={handleOpenCreateAgentWizard}
+4525:           onAgentEdit={(agentId) => {
+4526:             openAgentEditor(agentId, "avatar");
+4527:           }}
+4528:           onAgentDelete={(agentId) => {
+4529:             void handleDeleteAgent(agentId);
+4530:           }}
+4531:           onJukeboxInteract={() => {
+4532:             setJukeboxOpen(true);
+4533:           }}
+4534:           onKanbanInteract={() => {
+4535:             setKanbanInstallPromptOpen(true);
+4536:           }}
+4537:           officeTitle={officeTitle}
+4538:           officeTitleLoaded={officeTitleLoaded}
+4539:           onOfficeTitleChange={setOfficeTitle}
+4540:           gatewayStatus={status}
+4541:           gatewayUrl={gatewayUrl}
+4542:           gatewayToken={token}
+4543:           selectedAdapterType={selectedAdapterType}
+4544:           activeAdapterType={activeAdapterType}
+4545:           onGatewayDisconnect={disconnect}
+4546:           onGatewayConnect={() => void connect()}
+4547:           onGatewayUrlChange={setGatewayUrl}
+4548:           onGatewayTokenChange={setToken}
+4549:           onGatewayAdapterTypeChange={setSelectedAdapterType}
+4550:           onOpenOnboarding={handleOpenOnboarding}
+4551:           remoteOfficeEnabled={remoteOfficeEnabled}
+4552:           remoteOfficeSourceKind={remoteOfficeSourceKind}
+4553:           remoteOfficeLabel={remoteOfficeLabel}
+4554:           remoteOfficePresenceUrl={remoteOfficePresenceUrl}
+4555:           remoteOfficeGatewayUrl={remoteOfficeGatewayUrl}
+4556:           remoteOfficeTokenConfigured={remoteOfficeTokenConfigured}
+4557:           onRemoteOfficeEnabledChange={setRemoteOfficeEnabled}
+4558:           onRemoteOfficeSourceKindChange={setRemoteOfficeSourceKind}
+4559:           onRemoteOfficeLabelChange={setRemoteOfficeLabel}
+4560:           onRemoteOfficePresenceUrlChange={setRemoteOfficePresenceUrl}
+4561:           onRemoteOfficeGatewayUrlChange={setRemoteOfficeGatewayUrl}
+4562:           onRemoteOfficeTokenChange={setRemoteOfficeToken}
+4563:           voiceRepliesEnabled={voiceRepliesEnabled}
+4564:           voiceRepliesVoiceId={voiceRepliesVoiceId}
+4565:           voiceRepliesSpeed={voiceRepliesSpeed}
+4566:           voiceRepliesLoaded={voiceRepliesLoaded}
+4567:           onVoiceRepliesToggle={setVoiceRepliesEnabled}
+4568:           onVoiceRepliesVoiceChange={setVoiceRepliesVoiceId}
+4569:           onVoiceRepliesSpeedChange={setVoiceRepliesSpeed}
+4570:           onVoiceRepliesPreview={(voiceId, voiceName) => {
+4571:             void previewVoiceReply({
+4572:               text: `Hi, how can I help you? My name is ${voiceName}.`,
+4573:               provider: voiceRepliesPreference.provider,
+4574:               voiceId,
+4575:               speed: voiceRepliesSpeed,
+4576:             });
+4577:           }}
+4578:         />
+4579:         ) : (
+4580:         <RetroOffice3D
+4581:           agents={allVisibleAgents}
+4582:           storageNamespace={activeFloor.id}
+4583:           layoutPreset="office"
+4584:           officeCenterSignal={officeCameraCenterSignal}
+4585:           animationState={officeAnimationState}
+4586:           deskAssignmentByDeskUid={deskAssignmentByDeskUid}
+4587:           githubReviewAgentId={githubReviewAgentId}
+4588:           qaTestingAgentId={qaTestingAgentId}
+4589:           phoneBoothAgentId={activePhoneBoothAgentId}
+4590:           phoneCallScenario={activePhoneCallScenario}
+4591:           smsBoothAgentId={activeSmsBoothAgentId}
+4592:           textMessageScenario={activeTextMessageScenario}
+4593:           monitorAgentId={monitorAgentId}
+4594:           monitorByAgentId={monitorByAgentId}
+4595:           githubSkill={githubSkill}
+4596:           taskManagerEnabled={kanbanDeskEnabled}
+4597:           soundhermesEnabled={soundhermesReady}
+4598:           officeTitle={officeTitle}
+4599:           officeTitleLoaded={officeTitleLoaded}
+4600:           remoteOfficeEnabled={remoteOfficeEnabled}
+4601:           remoteOfficeSourceKind={remoteOfficeSourceKind}
+4602:           remoteOfficeLabel={remoteOfficeLabel}
+4603:           remoteOfficePresenceUrl={remoteOfficePresenceUrl}
+4604:           remoteOfficeGatewayUrl={remoteOfficeGatewayUrl}
+4605:           remoteOfficeStatusText={remoteOfficeStatusText}
+4606:           remoteLayoutSnapshot={remoteOfficeLayoutSnapshot}
+4607:           remoteOfficeTokenConfigured={remoteOfficeTokenConfigured}
+4608:           voiceRepliesEnabled={voiceRepliesEnabled}
+4609:           voiceRepliesVoiceId={voiceRepliesVoiceId}
+4610:           voiceRepliesSpeed={voiceRepliesSpeed}
+4611:           voiceRepliesLoaded={voiceRepliesLoaded}
+4612:           onOfficeTitleChange={setOfficeTitle}
+4613:           onRemoteOfficeEnabledChange={setRemoteOfficeEnabled}
+4614:           onRemoteOfficeSourceKindChange={setRemoteOfficeSourceKind}
+4615:           onRemoteOfficeLabelChange={setRemoteOfficeLabel}
+4616:           onRemoteOfficePresenceUrlChange={setRemoteOfficePresenceUrl}
+4617:           onRemoteOfficeGatewayUrlChange={setRemoteOfficeGatewayUrl}
+4618:           onRemoteOfficeTokenChange={setRemoteOfficeToken}
+4619:           onVoiceRepliesToggle={setVoiceRepliesEnabled}
+4620:           onVoiceRepliesVoiceChange={setVoiceRepliesVoiceId}
+4621:           onVoiceRepliesSpeedChange={setVoiceRepliesSpeed}
+4622:           onVoiceRepliesPreview={(voiceId, voiceName) => {
+4623:             void previewVoiceReply({
+4624:               text: `Hi, how can I help you? My name is ${voiceName}.`,
+4625:               provider: voiceRepliesPreference.provider,
+4626:               voiceId,
+4627:               speed: voiceRepliesSpeed,
+4628:             });
+4629:           }}
+4630:           atmAnalytics={{
+4631:             client,
+4632:             status,
+4633:             agents: state.agents,
+4634:             gatewayUrl,
+4635:             settingsCoordinator,
+4636:           }}
+4637:           gatewayUrl={gatewayUrl}
+4638:           gatewayToken={token}
+4639:           selectedAdapterType={selectedAdapterType}
+4640:           activeAdapterType={activeAdapterType}
+4641:           onGatewayDisconnect={disconnect}
+4642:           onGatewayConnect={() => void connect()}
+4643:           onGatewayUrlChange={setGatewayUrl}
+4644:           onGatewayTokenChange={setToken}
+4645:           onGatewayAdapterTypeChange={setSelectedAdapterType}
+4646:           onOpenOnboarding={handleOpenOnboarding}
+4647:           renderMode={officeRenderMode}
+4648:           onRenderModeChange={handleOfficeRenderModeChange}
+4649:           feedEvents={feedEvents}
+4650:           gatewayStatus={status}
+4651:           runCountByAgentId={runCountByAgentId}
+4652:           lastSeenByAgentId={lastSeenByAgentId}
+4653:           streamingTextByAgentId={streamingTextByAgentId}
+4654:           standupMeeting={standupController.meeting}
+4655:           standupAutoOpenBoard={standupController.openBoardByDefault}
+4656:           onStandupArrivalsChange={(arrivedAgentIds) => {
+4657:             void standupController.reportArrivals(arrivedAgentIds);
+4658:           }}
+4659:           onStandupStartRequested={() => {
+4660:             if (
+
+========== .\apps\hermes3d\src\features\office\screens\OfficeScreen.tsx [880-960] ==========
+880:         lastText: inference.lastText,
+881:         messageCount: inference.messageCount,
+882:         latestSessionUpdatedAtMs,
+883:         inspectedSessions,
+884:         inferenceSource: "chat.history.user-tail",
+885:       };
+886:     }
+887:   }
+888: 
+889:   return {
+890:     inferredRunning: false,
+891:     sessionKey: "",
+892:     lastRole: "assistant",
+893:     lastText: "",
+894:     messageCount: 0,
+895:     latestSessionUpdatedAtMs,
+896:     inspectedSessions,
+897:     inferenceSource: "none",
+898:   };
+899: };
+900: 
+901: type OfficeScreenProps = {
+902:   showHermesConsole?: boolean;
+903: };
+904: 
+905: export function OfficeScreen({
+906:   showHermesConsole = true,
+907: }: OfficeScreenProps) {
+908:   // Patch Hermes Phase 2: avoid useSearchParams() at component root — it
+909:   // suspends during hydration in Next.js dev mode and keeps the parent
+910:   // Suspense fallback stuck on "Loading...". Use a sync useMemo so
+911:   // debugEnabled is stable across renders (state+useEffect caused a
+912:   // re-render cascade through downstream useCallbacks).
+913:   const debugEnabled = useMemo(() => {
+914:     if (typeof window === "undefined") return false;
+915:     return new URLSearchParams(window.location.search).get("officeDebug") === "1";
+916:   }, []);
+917:   const [settingsCoordinator] = useState(() =>
+918:     createStudioSettingsCoordinator(),
+919:   );
+920:   const {
+921:     client,
+922:     provider,
+923:     status,
+924:     connectPromptReady,
+925:     shouldPromptForConnect,
+926:     gatewayUrl,
+927:     token,
+928:     selectedAdapterType,
+929:     activeAdapterType,
+930:     localGatewayDefaults,
+931:     error: gatewayError,
+932:     connect,
+933:     disconnect,
+934:     useLocalGatewayDefaults,
+935:     setGatewayUrl,
+936:     setToken,
+937:     setSelectedAdapterType,
+938:     supportsCapability,
+939:   } =
+940:     useRuntimeConnection(settingsCoordinator);
+941:   const runtimeSupportsSkills = supportsCapability("skills");
+942:   const runtimeSupportsApprovals = supportsCapability("approvals");
+943:   const runtimeSupportsCron = supportsCapability("cron");
+944:   const runtimeSupportsModels = supportsCapability("models");
+945:   const runtimeSupportsRunLifecycle = supportsCapability("runtime-agent-events");
+946:   const { state, dispatch, hydrateAgents, setError, setLoading } =
+947:     useAgentStore();
+948:   const [agentsLoaded, setAgentsLoaded] = useState(false);
+949:   const [didAttemptGatewayConnect, setDidAttemptGatewayConnect] = useState(false);
+950:   const [showDelayedGatewayLoadingOverlay, setShowDelayedGatewayLoadingOverlay] =
+951:     useState(false);
+952:   const [showDelayedGatewayConnectOverlay, setShowDelayedGatewayConnectOverlay] =
+953:     useState(false);
+954:   const [clockTick, setClockTick] = useState(0);
+955:   const [debugRows, setDebugRows] = useState<OfficeDebugRow[]>([]);
+956:   const [feedEvents, setFeedEvents] = useState<OfficeFeedEvent[]>([]);
+957:   const officeAgentCacheRef = useRef<
+958:     Map<
+959:       string,
+960:       {
+
+========== .\touros-core\runtime_sim\app.py [1-500] ==========
+1: from contextlib import asynccontextmanager
+2: import asyncio
+3: from fastapi import FastAPI, HTTPException
+4: from fastapi.middleware.cors import CORSMiddleware
+5: from .registry import AGENTS, AGENT_BY_CODE
+6: from .schemas import TaskCreate
+7: from .orchestrator_schemas import ProposalCreate, ProposalDecision, ProposalRejection
+8: from .orchestrator import (
+9:     PROPOSALS, create_proposal, approve_proposal, reject_proposal
+10: )
+11: from .engine import TASKS, EVENTS, QUEUE, worker, create_task
+12: 
+13: @asynccontextmanager
+14: async def lifespan(app: FastAPI):
+15:     worker_task = asyncio.create_task(worker())
+16:     yield
+17:     worker_task.cancel()
+18:     try:
+19:         await worker_task
+20:     except asyncio.CancelledError:
+21:         pass
+22: 
+23: app = FastAPI(
+24:     title="TOUROS Agent Runtime — Sophia Orchestrator Simulation",
+25:     version="0.2.0",
+26:     description="Simulation only. No model calls, database writes, or external actions.",
+27:     lifespan=lifespan,
+28: )
+29: 
+30: # LOCAL SIMULATION ONLY: allow the file:// Virtual HQ prototype to read this local API.
+31: # Do not expose this unauthenticated CORS configuration to a network or production host.
+32: app.add_middleware(
+33:     CORSMiddleware,
+34:     allow_origins=["*"],
+35:     allow_credentials=False,
+36:     allow_methods=["GET", "POST", "OPTIONS"],
+37:     allow_headers=["Content-Type"],
+38: )
+39: 
+40: @app.get("/health")
+41: def health():
+42:     return {
+43:         "status": "ok",
+44:         "mode": "simulation",
+45:         "orchestrator": "SOPHIA",
+46:         "model_calls": False,
+47:         "database_writes": False,
+48:         "external_actions": False,
+49:         "production_approval_auth": False,
+50:         "virtual_hq_bridge": True,
+51:         "cors_scope": "local_simulation_only",
+52:         "agents_loaded": len(AGENTS),
+53:     }
+54: 
+55: @app.get("/agents")
+56: def list_agents():
+57:     return {"mode": "simulation", "count": len(AGENTS), "agents": AGENTS}
+58: 
+59: @app.get("/agents/{code}")
+60: def get_agent(code: str):
+61:     agent = AGENT_BY_CODE.get(code.upper())
+62:     if not agent:
+63:         raise HTTPException(404, "Agent tidak ditemukan")
+64:     return agent
+65: 
+66: @app.get("/events")
+67: def list_events(limit: int = 100):
+68:     return {"events": EVENTS[-max(1, min(limit, 500)):]}
+69: 
+70: @app.get("/tasks")
+71: def list_tasks():
+72:     return {"mode": "simulation", "tasks": list(TASKS.values())}
+73: 
+74: @app.post("/tasks")
+75: async def submit_task(payload: TaskCreate):
+76:     try:
+77:         task = await create_task(payload)
+78:         return task
+79:     except ValueError as exc:
+80:         raise HTTPException(400, str(exc))
+81: 
+82: @app.get("/tasks/{task_id}")
+83: def get_task(task_id: str):
+84:     task = TASKS.get(task_id)
+85:     if not task:
+86:         raise HTTPException(404, "Task tidak ditemukan")
+87:     return task
+88: 
+89: @app.post("/orchestrator/proposals")
+90: def propose_plan(payload: ProposalCreate):
+91:     try:
+92:         return create_proposal(payload.instruction)
+93:     except ValueError as exc:
+94:         raise HTTPException(400, str(exc))
+95: 
+96: @app.get("/orchestrator/proposals")
+97: def list_proposals():
+98:     return {"mode": "simulation", "orchestrator": "SOPHIA", "proposals": list(PROPOSALS.values())}
+99: 
+100: @app.get("/orchestrator/proposals/{proposal_id}")
+101: def get_proposal(proposal_id: str):
+102:     proposal = PROPOSALS.get(proposal_id)
+103:     if not proposal:
+104:         raise HTTPException(404, "Proposal tidak ditemukan")
+105:     return proposal
+106: 
+107: @app.post("/orchestrator/proposals/{proposal_id}/approve")
+108: async def approve_plan(proposal_id: str, payload: ProposalDecision):
+109:     try:
+110:         return await approve_proposal(proposal_id, payload.decision, payload.approval_note)
+111:     except ValueError as exc:
+112:         raise HTTPException(400, str(exc))
+113: 
+114: @app.post("/orchestrator/proposals/{proposal_id}/reject")
+115: def reject_plan(proposal_id: str, payload: ProposalRejection):
+116:     try:
+117:         return reject_proposal(proposal_id, payload.reason)
+118:     except ValueError as exc:
+119:         raise HTTPException(400, str(exc))
+120: 
+121: @app.get("/")
+122: def root():
+123:     return {
+124:         "name": "TOUROS Agent Runtime",
+125:         "mode": "simulation",
+126:         "orchestrator": "SOPHIA",
+127:         "docs": "/docs",
+128:         "warning": "Local simulation only. Not connected to production systems.",
+129:     }
+
+========== .\touros-core\runtime_sim\schemas.py [1-400] ==========
+1: from pydantic import BaseModel, Field
+2: from typing import Literal
+3: 
+4: TaskCategory = Literal[
+5:     "research", "analysis", "draft", "quality_review", "planning", "report"
+6: ]
+7: 
+8: class TaskCreate(BaseModel):
+9:     title: str = Field(min_length=3, max_length=160)
+10:     description: str = Field(min_length=3, max_length=3000)
+11:     requested_agent: str
+12:     category: TaskCategory
+13:     requires_human_review: bool = True
+14: 
+15: class TaskOut(BaseModel):
+16:     task_id: str
+17:     title: str
+18:     description: str
+19:     requested_agent: str
+20:     assigned_agent: str
+21:     status: str
+22:     category: str
+23:     simulation_only: bool = True
+24:     result: str | None = None
+
+========== .\touros-core\runtime_sim\orchestrator_schemas.py [1-400] ==========
+1: from pydantic import BaseModel, Field
+2: from typing import Literal
+3: 
+4: class ProposalCreate(BaseModel):
+5:     instruction: str = Field(min_length=5, max_length=3000)
+6: 
+7: class ProposalDecision(BaseModel):
+8:     decision: Literal["APPROVE"]
+9:     approval_note: str = Field(default="", max_length=1000)
+10: 
+11: class ProposalRejection(BaseModel):
+12:     reason: str = Field(default="", max_length=1000)
+
+========== .\touros-core\runtime_sim\orchestrator.py [1-500] ==========
+1: import uuid
+2: from datetime import datetime, timezone
+3: from .schemas import TaskCreate
+4: from .engine import create_task
+5: 
+6: PROPOSALS = {}
+7: 
+8: def _now():
+9:     return datetime.now(timezone.utc).isoformat()
+10: 
+11: def _contains(text, *terms):
+12:     t = text.lower()
+13:     return any(term in t for term in terms)
+14: 
+15: def _task(agent, category, title, description):
+16:     return {
+17:         "requested_agent": agent,
+18:         "category": category,
+19:         "title": title,
+20:         "description": description,
+21:     }
+22: 
+23: def build_plan(instruction: str):
+24:     """Deterministic planning rules. No model calls and no external actions."""
+25:     text = instruction.strip()
+26:     plan = []
+27: 
+28:     if _contains(text, "iklan", "meta ads", "google ads", "kampanye", "campaign", "pemasaran", "marketing", "konten", "instagram"):
+29:         plan.extend([
+30:             _task("EREUNA", "research", "Riset peluang dan audiens", f"Riset peluang, segmen audiens, dan konteks untuk instruksi Archon: {text}"),
+31:             _task("LOGOS", "planning", "Strategi pemasaran", f"Susun strategi dan brief pemasaran berdasarkan instruksi Archon: {text}"),
+32:             _task("NAMI", "analysis", "Analisis kanal digital", f"Analisis kanal digital dan rekomendasi SEO/SEM/AEO/GEO: {text}"),
+33:             _task("EIKONA", "draft", "Rencana konten sosial", f"Siapkan rancangan konten sosial untuk ditinjau: {text}"),
+34:             _task("BAYAN", "draft", "Konsep dan naskah konten", f"Siapkan konsep/naskah konten untuk ditinjau: {text}"),
+35:             _task("NIBRAS", "quality_review", "Pemeriksaan kualitas dan kepatuhan", f"Periksa akurasi, konsistensi, risiko, dan kepatuhan seluruh rancangan: {text}"),
+36:         ])
+37:     elif _contains(text, "umroh", "umrah", "haji", "jamaah", "jamaah", "tour", "wisata", "itinerary", "perjalanan"):
+38:         plan.extend([
+39:             _task("EREUNA", "research", "Riset kebutuhan dan destinasi", f"Riset kebutuhan pasar/destinasi terkait: {text}"),
+40:             _task("TIBYAN", "planning", "Rencana operasional perjalanan", f"Susun rencana operasional dan identifikasi kebutuhan layanan: {text}"),
+41:             _task("RIFQ", "analysis", "Analisis pengalaman jamaah", f"Analisis kebutuhan informasi dan pengalaman jamaah: {text}"),
+42:             _task("PROODOS", "analysis", "Analisis peluang penjualan", f"Analisis peluang lead dan tindak lanjut penjualan, tanpa mengubah booking: {text}"),
+43:             _task("NIBRAS", "quality_review", "Pemeriksaan kualitas perjalanan", f"Periksa konsistensi informasi, risiko, dan standar layanan: {text}"),
+44:         ])
+45:     elif _contains(text, "penjualan", "sales", "lead", "crm", "prospek", "prospecting"):
+46:         plan.extend([
+47:             _task("PROODOS", "planning", "Rencana sales dan CRM", f"Susun rencana kualifikasi lead dan tindak lanjut: {text}"),
+48:             _task("RIFQ", "draft", "Rancangan komunikasi pelanggan", f"Siapkan draft komunikasi pelanggan untuk review: {text}"),
+49:             _task("GENOSIS", "analysis", "Analisis kinerja funnel", f"Analisis funnel dan metrik yang dibutuhkan: {text}"),
+50:             _task("NIBRAS", "quality_review", "Pemeriksaan kualitas rekomendasi", f"Periksa kualitas dan risiko rekomendasi: {text}"),
+51:         ])
+52:     elif _contains(text, "keuangan", "finance", "anggaran", "budget", "biaya", "revenue", "pendapatan"):
+53:         plan.extend([
+54:             _task("MIZAN", "report", "Analisis dan laporan keuangan", f"Buat analisis/laporan saja; dilarang melakukan pembayaran, transfer, atau perubahan finansial: {text}"),
+55:             _task("GENOSIS", "analysis", "Analisis dampak bisnis", f"Analisis dampak bisnis dan indikator yang relevan: {text}"),
+56:             _task("NIBRAS", "quality_review", "Pemeriksaan laporan", f"Periksa asumsi, akurasi, dan konsistensi laporan: {text}"),
+57:         ])
+58:     else:
+59:         plan.extend([
+60:             _task("EREUNA", "research", "Riset awal", f"Lakukan rancangan riset awal untuk instruksi Archon: {text}"),
+61:             _task("GENOSIS", "analysis", "Analisis bisnis", f"Susun kerangka analisis bisnis untuk instruksi: {text}"),
+62:             _task("NIBRAS", "quality_review", "Pemeriksaan kualitas rencana", f"Identifikasi risiko, asumsi, dan kebutuhan verifikasi: {text}"),
+63:         ])
+64: 
+65:     return plan
+66: 
+67: def create_proposal(instruction: str):
+68:     instruction = instruction.strip()
+69:     if len(instruction) < 5:
+70:         raise ValueError("Instruksi Archon minimal 5 karakter.")
+71:     proposal_id = str(uuid.uuid4())
+72:     proposal = {
+73:         "proposal_id": proposal_id,
+74:         "source": "ARCHON_DIRECT_INSTRUCTION",
+75:         "orchestrator": "SOPHIA",
+76:         "instruction": instruction,
+77:         "status": "pending_archon_approval",
+78:         "approval_required": True,
+79:         "approved_by": None,
+80:         "approved_at": None,
+81:         "tasks": build_plan(instruction),
+82:         "created_at": _now(),
+83:         "simulation_only": True,
+84:         "execution_scope": "internal_simulation_tasks_only",
+85:         "guardrails": [
+86:             "No model/API calls",
+87:             "No database writes",
+88:             "No external actions",
+89:             "No payments, refunds, purchases, subscriptions, price changes, or final bookings",
+90:             "No publishing or customer messaging",
+91:             "No permission or security changes",
+92:         ],
+93:     }
+94:     PROPOSALS[proposal_id] = proposal
+95:     return proposal
+96: 
+97: async def approve_proposal(proposal_id: str, decision: str, approval_note: str = ""):
+98:     proposal = PROPOSALS.get(proposal_id)
+99:     if not proposal:
+100:         raise ValueError("Proposal tidak ditemukan.")
+101:     if proposal["status"] != "pending_archon_approval":
+102:         raise ValueError("Proposal sudah diputuskan; approval ulang tidak tersedia.")
+103:     if decision != "APPROVE":
+104:         raise ValueError('Keputusan harus "APPROVE". Untuk menolak, gunakan endpoint reject.')
+105:     created = []
+106:     for item in proposal["tasks"]:
+107:         payload = TaskCreate(
+108:             title=item["title"],
+109:             description=item["description"],
+110:             requested_agent=item["requested_agent"],
+111:             category=item["category"],
+112:             requires_human_review=True,
+113:         )
+114:         created.append(await create_task(payload))
+115:     proposal["status"] = "approved_simulation_dispatched"
+116:     proposal["approved_by"] = "ARCHON_ASSERTED_BY_LOCAL_OPERATOR"
+117:     proposal["approval_note"] = approval_note
+118:     proposal["approved_at"] = _now()
+119:     proposal["dispatched_task_ids"] = [t["task_id"] for t in created]
+120:     return {"proposal": proposal, "dispatched_tasks": created}
+121: 
+122: def reject_proposal(proposal_id: str, reason: str = ""):
+123:     proposal = PROPOSALS.get(proposal_id)
+124:     if not proposal:
+125:         raise ValueError("Proposal tidak ditemukan.")
+126:     if proposal["status"] != "pending_archon_approval":
+127:         raise ValueError("Proposal sudah diputuskan.")
+128:     proposal["status"] = "rejected_by_archon_simulation"
+129:     proposal["rejection_reason"] = reason
+130:     proposal["rejected_at"] = _now()
+131:     return proposal
+
+========== .\touros-core\runtime_sim\agent_executor.py [1-500] ==========
+1: from datetime import datetime, timezone
+2: 
+3: ENGINE_VERSION = "agent-execution-rules-v1"
+4: 
+5: ROLE_OUTPUTS = {
+6:     "EREUNA": {
+7:         "name": "Research Intelligence",
+8:         "purpose": "Menyusun kerangka riset yang dapat diverifikasi.",
+9:         "sections": [
+10:             ("Tujuan riset", "Rumuskan pertanyaan riset yang harus dijawab dari instruksi."),
+11:             ("Hipotesis awal", "Tuliskan hipotesis sebagai dugaan, bukan fakta."),
+12:             ("Data yang dibutuhkan", "Daftarkan data primer/sekunder, periode, dan sumber yang perlu diperiksa."),
+13:             ("Metode validasi", "Jelaskan cara menguji hipotesis dan memeriksa kualitas sumber."),
+14:             ("Temuan terverifikasi", "Belum tersedia: runtime lokal ini tidak melakukan pencarian web atau membaca sumber eksternal."),
+15:             ("Rekomendasi sementara", "Tunda kesimpulan pasar sampai data dan sumber diverifikasi."),
+16:         ],
+17:     },
+18:     "LOGOS": {
+19:         "name": "AI Marketing Manager",
+20:         "purpose": "Menyusun strategi dan brief pemasaran yang siap dikembangkan.",
+21:         "sections": [
+22:             ("Tujuan kampanye", "Turunkan instruksi menjadi tujuan kampanye yang terukur; target angka harus ditetapkan Archon."),
+23:             ("Segmen dan positioning", "Rumuskan segmen dan proposisi nilai sebagai draft yang perlu divalidasi."),
+24:             ("Pesan utama", "Susun pesan inti dan alasan memilih produk tanpa menambahkan klaim yang belum terbukti."),
+25:             ("Channel mix", "Petakan kanal organik, paid, dan CRM; belum ada aktivasi kanal."),
+26:             ("Rencana eksperimen", "Buat hipotesis, variasi materi, metrik, dan kriteria evaluasi."),
+27:             ("Dependensi", "Memerlukan hasil riset Ereuna, analisis Nami, dan batas anggaran yang disetujui Archon."),
+28:         ],
+29:     },
+30:     "NAMI": {
+31:         "name": "Digital Marketing Manager",
+32:         "purpose": "Menyusun analisis kerangka kanal digital dan pengukuran.",
+33:         "sections": [
+34:             ("Peta kanal", "Petakan SEO, SEM, AEO, GEO, media sosial, dan landing page sesuai tujuan."),
+35:             ("Search intent", "Kelompokkan intent informasi, komersial, dan transaksional yang perlu diteliti."),
+36:             ("Rencana SEO/AEO/GEO", "Susun topik, struktur jawaban, entitas, dan kebutuhan bukti."),
+37:             ("Rencana paid media", "Siapkan rancangan targeting, funnel, dan metrik; tidak membuat atau mengubah iklan."),
+38:             ("Measurement plan", "Definisikan event, UTM, lead qualification, CPL, CAC, dan ROAS yang perlu diukur."),
+39:             ("Data yang belum tersedia", "Akun iklan, keyword metrics, analytics, budget, dan data konversi belum terhubung."),
+40:         ],
+41:     },
+42:     "EIKONA": {
+43:         "name": "Social Media Manager",
+44:         "purpose": "Menyusun kalender dan rancangan konten sosial.",
+45:         "sections": [
+46:             ("Pilar konten", "Edukasi, kepercayaan, pengalaman perjalanan, layanan Muslim-friendly, dan penawaran."),
+47:             ("Format", "Reels, carousel, story, dan konten tanya-jawab."),
+48:             ("Kalender draft", "Susun urutan konten; tanggal dan frekuensi final perlu persetujuan."),
+49:             ("Brief kreatif", "Tentukan hook, pesan, visual, CTA, dan kebutuhan aset."),
+50:             ("KPI", "Reach, saves, shares, engagement, qualified inquiries, dan leads."),
+51:             ("Batas eksekusi", "Tidak ada posting, scheduling, DM, atau customer messaging dari runtime ini."),
+52:         ],
+53:     },
+54:     "BAYAN": {
+55:         "name": "Content Strategist",
+56:         "purpose": "Menyusun konsep, outline, dan copy draft.",
+57:         "sections": [
+58:             ("Content angle", "Tentukan sudut pandang konten berdasarkan kebutuhan audiens."),
+59:             ("Hook", "Buat pembuka yang relevan tanpa klaim berlebihan."),
+60:             ("Outline", "Susun alur edukasi, bukti, manfaat, dan ajakan bertindak."),
+61:             ("Draft copy", "Buat naskah awal yang perlu pemeriksaan fakta dan brand review."),
+62:             ("Fakta yang perlu diverifikasi", "Harga, jadwal, fasilitas, hotel, maskapai, kuota, dan ketentuan produk harus mengacu data resmi."),
+63:             ("Status", "Draft internal; belum disetujui untuk publikasi."),
+64:         ],
+65:     },
+66:     "NIBRAS": {
+67:         "name": "Quality Control",
+68:         "purpose": "Memeriksa mutu, risiko, akurasi, dan kepatuhan.",
+69:         "sections": [
+70:             ("Pemeriksaan klaim", "Identifikasi klaim yang belum memiliki bukti."),
+71:             ("Konsistensi", "Periksa konsistensi nama produk, target, pesan, tanggal, dan harga."),
+72:             ("Risiko", "Catat risiko reputasi, operasional, privasi, dan kepatuhan."),
+73:             ("Kelengkapan bukti", "Tandai sumber, data, dan approval yang belum tersedia."),
+74:             ("Status QC", "Pemeriksaan awal berbasis dokumen yang tersedia; bukan verifikasi fakta eksternal."),
+75:             ("Rekomendasi", "Tahan publikasi dan aktivasi sampai bukti serta persetujuan Archon lengkap."),
+76:         ],
+77:     },
+78:     "RIFQ": {
+79:         "name": "Customer Experience",
+80:         "purpose": "Menyusun alur layanan dan komunikasi pelanggan.",
+81:         "sections": [
+82:             ("Kebutuhan pelanggan", "Identifikasi pertanyaan dan hambatan pelanggan."),
+83:             ("Customer journey", "Petakan tahap inquiry, edukasi, pertimbangan, booking, dan pascatransaksi."),
+84:             ("Draft FAQ", "Buat pertanyaan dan jawaban yang harus diisi dari data resmi."),
+85:             ("Service escalation", "Tentukan kondisi eskalasi kepada staf manusia."),
+86:             ("Batas tindakan", "Tidak mengirim pesan atau mengubah data pelanggan."),
+87:         ],
+88:     },
+89:     "MIZAN": {
+90:         "name": "Finance & Administration",
+91:         "purpose": "Menyusun analisis dan kebutuhan pelaporan administratif.",
+92:         "sections": [
+93:             ("Ruang lingkup", "Analisis dan pelaporan saja."),
+94:             ("Data yang dibutuhkan", "Anggaran, realisasi, biaya, pendapatan, dan periode laporan dari sumber resmi."),
+95:             ("Kerangka analisis", "Susun perbandingan rencana vs realisasi dan varians."),
+96:             ("Kontrol", "Tandai transaksi tanpa bukti dan kebutuhan rekonsiliasi."),
+97:             ("Larangan", "Tidak melakukan pembayaran, transfer, refund, pembelian, perubahan harga, atau persetujuan finansial."),
+98:         ],
+99:     },
+100:     "PROODOS": {
+101:         "name": "Sales & CRM",
+102:         "purpose": "Menyusun kerangka pipeline dan kualifikasi prospek.",
+103:         "sections": [
+104:             ("Definisi lead", "Rumuskan kriteria lead baru, qualified, dan opportunity."),
+105:             ("Kualifikasi", "Susun pertanyaan kebutuhan, waktu, jumlah peserta, dan kesiapan."),
+106:             ("Pipeline", "Petakan tahap inquiry, qualified, proposal, follow-up, dan won/lost."),
+107:             ("KPI", "Lead response time, qualification rate, conversion rate, dan pipeline value."),
+108:             ("Batas tindakan", "Tidak mengirim follow-up, mengubah CRM, membuat booking final, atau menerima pembayaran."),
+109:         ],
+110:     },
+111:     "TIBYAN": {
+112:         "name": "Travel Operations",
+113:         "purpose": "Menyusun checklist dan rencana operasional perjalanan.",
+114:         "sections": [
+115:             ("Ruang lingkup perjalanan", "Identifikasi tanggal, destinasi, peserta, dan layanan yang perlu dikonfirmasi."),
+116:             ("Checklist operasional", "Dokumen, tiket, hotel, transportasi, konsumsi, jadwal, dan pendamping."),
+117:             ("Risiko layanan", "Identifikasi koneksi perjalanan, aksesibilitas, perubahan jadwal, dan kebutuhan khusus."),
+118:             ("Verifikasi", "Cocokkan semua rincian dengan kontrak dan data pemasok resmi."),
+119:             ("Batas tindakan", "Tidak melakukan pemesanan, penerbitan tiket, pembayaran, atau perubahan itinerary resmi."),
+120:         ],
+121:     },
+122:     "GENOSIS": {
+123:         "name": "Business Intelligence",
+124:         "purpose": "Menyusun kerangka analisis KPI dan laporan bisnis.",
+125:         "sections": [
+126:             ("Pertanyaan bisnis", "Rumuskan keputusan yang perlu didukung data."),
+127:             ("KPI", "Tentukan definisi, grain, sumber, frekuensi, dan pemilik metrik."),
+128:             ("Analisis", "Buat kerangka segmentasi, tren, funnel, dan varians."),
+129:             ("Kualitas data", "Periksa freshness, missingness, duplikasi, dan konsistensi."),
+130:             ("Batas kesimpulan", "Tidak membuat angka atau tren tanpa dataset sumber."),
+131:         ],
+132:     },
+133:     "SOPHIA": {
+134:         "name": "AI Managing Director",
+135:         "purpose": "Mengkoordinasikan pekerjaan dan menyusun ringkasan manajemen.",
+136:         "sections": [
+137:             ("Tujuan", "Rangkum tujuan instruksi Archon."),
+138:             ("Workstream", "Petakan pekerjaan, pemilik, dependensi, dan urutan."),
+139:             ("Risiko dan dependensi", "Catat kebutuhan data, persetujuan, dan hambatan."),
+140:             ("Keputusan yang dibutuhkan", "Daftarkan keputusan yang hanya boleh dibuat Archon."),
+141:             ("Laporan", "Rangkum status, hasil, gap, dan rekomendasi."),
+142:         ],
+143:     },
+144:     "ZAYYAN": {
+145:         "name": "Graphic Designer",
+146:         "purpose": "Menyusun design brief dan spesifikasi aset visual.",
+147:         "sections": [
+148:             ("Tujuan visual", "Rumuskan pesan dan hierarki informasi."),
+149:             ("Konsep kreatif", "Tentukan gaya visual, komposisi, dan referensi yang dibutuhkan."),
+150:             ("Spesifikasi", "Tentukan format, rasio, resolusi, warna, dan tipografi."),
+151:             ("Aset", "Daftarkan foto, logo, peta, ikon, dan materi resmi yang diperlukan."),
+152:             ("Review", "Pastikan identitas brand dan klaim produk diperiksa sebelum publikasi."),
+153:         ],
+154:     },
+155:     "SIRAJ": {
+156:         "name": "Video Producer",
+157:         "purpose": "Menyusun konsep produksi dan storyboard video.",
+158:         "sections": [
+159:             ("Tujuan video", "Rumuskan pesan, audiens, dan platform."),
+160:             ("Konsep", "Tentukan format, durasi, tone, dan pendekatan visual."),
+161:             ("Storyboard", "Susun urutan scene, visual, voice-over, dan teks."),
+162:             ("Kebutuhan produksi", "Daftarkan footage, musik berlisensi, talent, dan aset."),
+163:             ("Review", "Belum melakukan rendering, publikasi, atau pembelian aset."),
+164:         ],
+165:     },
+166: }
+167: 
+168: def _safe_text(value):
+169:     return " ".join(str(value or "").split())
+170: 
+171: def execute_agent_task(task):
+172:     """Create a role-specific, source-honest work artifact without an LLM or external access."""
+173:     code = str(task.get("assigned_agent") or task.get("requested_agent") or "").upper()
+174:     profile = ROLE_OUTPUTS.get(code)
+175:     if not profile:
+176:         raise ValueError(f"Tidak ada execution profile untuk agent {code!r}.")
+177: 
+178:     instruction = _safe_text(task.get("description"))
+179:     title = _safe_text(task.get("title"))
+180:     sections = []
+181:     for heading, guidance in profile["sections"]:
+182:         sections.append({
+183:             "heading": heading,
+184:             "content": guidance,
+185:         })
+186: 
+187:     created_at = datetime.now(timezone.utc).isoformat()
+188:     artifact = {
+189:         "artifact_type": "structured_work_draft",
+190:         "engine_version": ENGINE_VERSION,
+191:         "agent_code": code,
+192:         "agent_name": profile["name"],
+193:         "task_title": title,
+194:         "task_instruction": instruction,
+195:         "purpose": profile["purpose"],
+196:         "sections": sections,
+197:         "evidence_status": "not_verified_external_sources_unavailable",
+198:         "execution_mode": "local_rules_template",
+199:         "requires_human_review": True,
+200:         "created_at": created_at,
+201:         "limitations": [
+202:             "No LLM reasoning or model/API call",
+203:             "No web research or external source retrieval",
+204:             "No database or file persistence",
+205:             "No publishing, customer messaging, financial, booking, or external action",
+206:             "This is a structured work draft, not a verified factual report",
+207:         ],
+208:     }
+209:     return artifact

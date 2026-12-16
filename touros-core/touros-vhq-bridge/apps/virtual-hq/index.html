@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TOUROS AI Virtual HQ</title>
+<style>
+:root{--navy:#0b1f50;--royal:#143890;--blue:#2453a6;--gold:#d6a62b;--ivory:#fff9f0;--ink:#14213d;--muted:#71809b;--line:#e5eaf2;--panel:#fff;--bg:#eef2f8;--green:#16845b;--amber:#b7791f;--red:#b93838}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+.app{height:100%;display:grid;grid-template-columns:238px minmax(0,1fr);grid-template-rows:68px minmax(0,1fr)}
+.sidebar{grid-row:1/3;background:#0b1f50;color:#fff;padding:22px 15px;display:flex;flex-direction:column;gap:22px;z-index:3}.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 18px;border-bottom:1px solid #ffffff20}.brandmark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#f3d77c,#c18b1d);display:grid;place-items:center;color:#10234c;font-weight:900}.brand strong{font-size:14px;letter-spacing:.08em}.brand small{display:block;color:#b8c8e9;font-size:10px;margin-top:3px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#8fa5ce;padding:0 10px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d9e3f5;padding:11px 12px;border-radius:10px;text-align:left;font-size:13px;cursor:pointer;display:flex;gap:11px;align-items:center}.nav button.active,.nav button:hover{background:#ffffff17;color:white}.nav .ico{width:18px;text-align:center;color:#d6a62b}.sidebar-foot{margin-top:auto;padding:12px 10px;color:#9db0d2;font-size:11px;border-top:1px solid #ffffff20;line-height:1.6}
+.topbar{grid-column:2;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:2}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 12px;font-size:11px;color:#53627c}.online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#18a36d;margin-right:6px}.founder{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+.main{grid-column:2;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:14px;padding:14px}.stage{position:relative;min-width:0;min-height:0;background:linear-gradient(160deg,#e9eff9,#f8f6f0);border:1px solid #dfe6f1;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px #1a31500c}.stage-head{position:absolute;left:18px;top:16px;z-index:1;pointer-events:none}.stage-head h1{margin:0;font-size:18px;color:#102650}.stage-head p{margin:5px 0;color:#65748f;font-size:11px}.stage-tools{position:absolute;right:15px;top:14px;z-index:2;display:flex;gap:7px}.tool{border:1px solid #dce3ee;background:#ffffffeb;color:#263957;padding:8px 10px;border-radius:9px;font-size:11px;cursor:pointer}.tool.primary{background:var(--royal);border-color:var(--royal);color:#fff}.tool:hover{filter:brightness(.97)}#office{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}.hint{position:absolute;left:17px;bottom:14px;z-index:1;background:#ffffffdb;border:1px solid #e1e7ef;padding:8px 11px;border-radius:9px;font-size:10px;color:#64738e;pointer-events:none}
+.right{min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 5px 18px #1a315008}.card h3{font-size:13px;margin:0 0 12px;color:#17294b}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.metric{background:#f5f7fb;border-radius:10px;padding:11px}.metric strong{font-size:21px;color:var(--navy);display:block}.metric span{font-size:10px;color:#7a879d}.agent-head{display:flex;align-items:center;justify-content:space-between}.agent-head small{color:var(--muted);font-size:10px}.agent-list{display:grid;gap:7px;max-height:225px;overflow:auto}.agent-row{display:flex;align-items:center;gap:9px;padding:7px;border-radius:9px;cursor:pointer;border:1px solid transparent}.agent-row:hover,.agent-row.selected{background:#f2f5fb;border-color:#dce5f5}.avatar-mini{width:28px;height:28px;border-radius:9px;background:#e6edf9;display:grid;place-items:center;font-size:10px;font-weight:800;color:#173b78}.agent-name{font-size:11px;font-weight:700}.agent-role{font-size:9px;color:#8490a5;margin-top:2px}.status{margin-left:auto;font-size:9px;color:var(--green);white-space:nowrap}.detail{display:grid;gap:10px}.detail-top{display:flex;align-items:center;gap:11px}.detail-avatar{width:46px;height:46px;border-radius:13px;background:#eaf0fa;display:grid;place-items:center;font-size:14px;font-weight:900;color:var(--royal)}.detail h4{margin:0;font-size:13px}.detail p{margin:4px 0 0;font-size:10px;color:var(--muted)}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.detail-cell{background:#f6f8fb;border-radius:9px;padding:9px}.detail-cell span{display:block;font-size:9px;color:#8793a8}.detail-cell b{display:block;font-size:11px;margin-top:4px}.action-row{display:flex;gap:7px}.action-row button{flex:1;border:1px solid var(--line);background:white;border-radius:8px;padding:9px;font-size:10px;color:#344565;cursor:pointer}.action-row button:first-child{background:var(--royal);color:#fff;border-color:var(--royal)}.feed{display:grid;gap:10px}.feed-item{display:flex;gap:8px;font-size:10px;line-height:1.45;color:#596984}.feed-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:4px;flex:none}.feed-item b{color:#263957}.footnote{font-size:9px;color:#9aa5b7;line-height:1.5}
+.prayer-times{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.prayer-time{background:#f5f7fb;border-radius:9px;padding:8px 4px;text-align:center}.prayer-time b{display:block;font-size:11px;color:#173b78}.prayer-time span{font-size:10px;color:#6c7890}.prayer-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.prayer-controls input,.prayer-controls select{min-width:0;flex:1;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:10px;background:#fff;color:var(--ink)}.prayer-controls button,.room-shortcuts button{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 9px;font-size:10px;color:#344565;cursor:pointer}.prayer-controls button.primary{background:var(--royal);color:#fff;border-color:var(--royal)}.room-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.room-shortcuts button{background:#f6f8fb;text-align:center}.room-shortcuts button:hover{border-color:#9bb2dc;background:#edf3ff}.prayer-note{font-size:9px;line-height:1.45;color:#8a95a8;margin:8px 0 0}.room-label{font-size:9px;color:#66748c;margin-top:7px}.toast{position:absolute;left:50%;bottom:45px;transform:translateX(-50%);background:#102650;color:#fff;border-radius:10px;padding:10px 15px;font-size:11px;box-shadow:0 8px 25px #10265033;opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}.toast.show{opacity:1}.modal-back{position:fixed;inset:0;background:#08163170;display:none;place-items:center;z-index:10;padding:20px}.modal-back.show{display:grid}.modal{width:min(470px,100%);background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 60px #0003}.modal h2{font-size:17px;margin:0 0 8px}.modal p{font-size:12px;color:#65748e;line-height:1.6}.modal textarea{width:100%;height:105px;border:1px solid #dce3ed;border-radius:10px;padding:11px;font:12px inherit;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.modal-actions button{padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:white;cursor:pointer;font-size:11px}.modal-actions .send{background:var(--royal);color:#fff;border-color:var(--royal)}
+@media(max-width:1050px){.app{grid-template-columns:68px minmax(0,1fr)}.sidebar{padding:18px 9px}.brand{justify-content:center;padding:0 0 18px}.brand>div:last-child,.nav-label,.nav button span:not(.ico),.sidebar-foot{display:none}.nav button{justify-content:center;padding:12px 5px}.main{grid-template-columns:minmax(0,1fr) 275px}.topbar{padding:0 15px}}
+@media(max-width:720px){html,body{overflow:auto}.app{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:58px auto auto}.sidebar{grid-row:2;grid-column:1;flex-direction:row;overflow:auto;padding:7px;background:#0b1f50;gap:4px}.brand,.nav-label,.sidebar-foot{display:none}.nav{display:flex}.nav button{padding:9px 11px;white-space:nowrap}.nav button span:not(.ico){display:inline}.topbar{grid-column:1;grid-row:1}.main{grid-column:1;grid-row:3;grid-template-columns:1fr;padding:9px}.stage{height:64vh;min-height:430px}.right{overflow:visible}.top-actions .pill:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark">T</div><div><strong>TOUROS AI</strong><small>VIRTUAL HEADQUARTERS</small></div></div>
+    <div class="nav-label">COMMAND CENTER</div>
+    <nav class="nav">
+      <button class="active" data-nav="office"><span class="ico">▦</span><span>Virtual Office</span></button>
+      <button data-nav="agents"><span class="ico">♙</span><span>Agent Directory</span></button>
+      <button data-nav="tasks"><span class="ico">☷</span><span>Task Management</span></button>
+      <button data-nav="meetings"><span class="ico">◫</span><span>Meeting Rooms</span></button>
+      <button data-nav="knowledge"><span class="ico">▤</span><span>Knowledge & Skills</span></button>
+      <button data-nav="reports"><span class="ico">▥</span><span>Reports & KPI</span></button>
+      <button data-nav="approvals"><span class="ico">◇</span><span>Archon Approvals</span></button>
+      <button data-nav="monitor"><span class="ico">⌁</span><span>System Monitoring</span></button>
+    </nav>
+    <div class="sidebar-foot">TOUROS AI TEAM<br/>Founder authority: ARCHON<br/>Prototype · Local preview</div>
+  </aside>
+  <header class="topbar">
+    <div class="crumb">TOUROS / <b>Virtual Headquarters</b></div>
+    <div class="top-actions"><span class="pill" id="runtimeConnection"><i class="online-dot"></i>Runtime: menghubungkan…</span><span class="pill">14 official AI agents</span><div class="founder" title="Archon">A</div></div>
+  </header>
+  <main class="main">
+    <section class="stage">
+      <div class="stage-head"><h1>TOUROS Virtual Office</h1><p>Interactive 3D workspace · Select an avatar to inspect</p></div>
+      <div class="stage-tools"><button class="tool" id="resetView">Reset view</button><button class="tool primary" id="meetingBtn">Open meeting room</button></div>
+      <canvas id="office" aria-label="Interactive 3D virtual office"></canvas>
+      <div class="hint">Drag: putar · Scroll: zoom · Klik avatar: profil · Pilih fasilitas di panel kanan</div>
+      <div class="toast" id="toast"></div>
+    </section>
+    <aside class="right">
+      <section class="card"><h3>HQ Overview · Live Runtime</h3><div class="metrics"><div class="metric"><strong>14</strong><span>Official AI Agents</span></div><div class="metric"><strong>14</strong><span>Assigned to tenant</span></div><div class="metric"><strong>45</strong><span>Baseline permissions</span></div><div class="metric"><strong>0</strong><span>AI financial authority</span></div></div></section>
+      <section class="card"><h3>Waktu Sholat Lokal</h3><div class="room-label" id="prayerLocation">Lokasi belum diatur</div><div class="prayer-times" id="prayerTimes"><div class="prayer-time"><b>Subuh</b><span>--:--</span></div><div class="prayer-time"><b>Dzuhur</b><span>--:--</span></div><div class="prayer-time"><b>Ashar</b><span>--:--</span></div><div class="prayer-time"><b>Maghrib</b><span>--:--</span></div><div class="prayer-time"><b>Isya</b><span>--:--</span></div></div><div class="prayer-controls"><input id="prayerCity" placeholder="Kota, contoh: Jakarta" aria-label="Kota"/><button id="setPrayerCity">Atur kota</button><button class="primary" id="useMyLocation">Lokasi saya</button></div><div class="prayer-controls"><select id="prayerMode" aria-label="Mode rutinitas sholat"><option value="jamaah">Simulasi berjamaah</option><option value="individual">Simulasi masing-masing</option><option value="off">Nonaktif</option></select></div><p class="prayer-note" id="prayerStatus">Waktu sholat mengikuti lokasi dan zona waktu perangkat. Izinkan lokasi atau masukkan kota.</p><p class="prayer-note">Gerakan avatar hanya simulasi rutinitas kantor, bukan ibadah nyata. AI tidak melakukan ibadah.</p></section>
+      <section class="card"><h3>Fasilitas Virtual Office</h3><div class="room-shortcuts"><button data-room="prayer">Musholla</button><button data-room="meeting">Meeting</button><button data-room="lounge">Santai</button><button data-room="dining">Tempat makan</button><button data-room="rest">Istirahat</button><button data-room="games">Games</button></div></section>
+      <section class="card"><div class="agent-head"><h3>Agent Directory</h3><small>14 personnel</small></div><div class="agent-list" id="agentList"></div></section>
+      <section class="card"><h3>Selected Personnel</h3><div id="agentDetail" class="detail"></div></section>
+      <section class="card"><h3>HQ Activity Feed</h3><div class="feed" id="feed"><div class="feed-item"><i class="feed-dot"></i><div><b>Virtual HQ initialized</b><br/>Visual office prototype ready for interaction.</div></div><div class="feed-item"><i class="feed-dot"></i><div><b>Governance baseline loaded</b><br/>Archon retains all approval authority.</div></div><div class="feed-item"><i class="feed-dot"></i><div><b>Virtual HQ Bridge</b><br/>Menunggu koneksi runtime lokal.</div></div></div><p class="footnote">Feed membaca event dari runtime simulasi lokal. Bukan koneksi produksi atau Supabase.</p></section>
+    </aside>
+  </main>
+</div>
+<div class="modal-back" id="instructionModal"><div class="modal"><h2>Instruksi kepada Sophia</h2><p>Bridge saat ini read-only. Pengiriman proposal dan approval Archon belum diaktifkan dari Virtual HQ.</p><textarea id="instructionText" placeholder="Tulis instruksi untuk Sophia..."></textarea><div class="modal-actions"><button id="cancelModal">Batal</button><button class="send" id="sendInstruction">Simpan sebagai draft demo</button></div></div></div>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.161.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.161.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const roster=[
+{code:'SOPHIA',name:'Sophia',role:'AI Managing Director',dept:'Executive HQ',zone:'hq',color:0x244f9d,gender:'Female'},
+{code:'EREUNA',name:'Ereuna',role:'Research Intelligence',dept:'Research & Quality',zone:'research',color:0x9b6a9e,gender:'Female'},
+{code:'NIBRAS',name:'Nibras',role:'Quality Control',dept:'Research & Quality',zone:'research',color:0x244f9d,gender:'Male'},
+{code:'LOGOS',name:'Logos',role:'AI Marketing Manager',dept:'Marketing Command',zone:'marketing',color:0x173b78,gender:'Male'},
+{code:'EIKONA',name:'Eikona',role:'Social Media Manager',dept:'Creative Studio',zone:'creative',color:0x9b6a9e,gender:'Female'},
+{code:'ZAYYAN',name:'Zayyan',role:'Graphic Designer',dept:'Creative Studio',zone:'creative',color:0xc69b36,gender:'Male'},
+{code:'SIRAJ',name:'Siraj',role:'Video Producer',dept:'Creative Studio',zone:'creative',color:0x173b78,gender:'Male'},
+{code:'NAMI',name:'Nami',role:'Digital Marketing Manager',dept:'Digital Growth',zone:'growth',color:0x9b6a9e,gender:'Female'},
+{code:'RIFQ',name:'Rifq',role:'Customer Experience',dept:'Business Support',zone:'support',color:0x173b78,gender:'Male'},
+{code:'MIZAN',name:'Mizan',role:'Finance & Administration',dept:'Business Support',zone:'support',color:0x537d9e,gender:'Male'},
+{code:'PROODOS',name:'Proodos',role:'Sales & CRM',dept:'Business Support',zone:'support',color:0x537d9e,gender:'Male'},
+{code:'BAYAN',name:'Bayan',role:'Content Strategist',dept:'Creative Studio',zone:'creative',color:0x9b6a9e,gender:'Female'},
+{code:'TIBYAN',name:'Tibyan',role:'Travel Operations',dept:'Business Support',zone:'support',color:0x9b6a9e,gender:'Female'},
+{code:'GENOSIS',name:'Genosis',role:'Business Intelligence',dept:'Business Support',zone:'support',color:0x537d9e,gender:'Male'}
+];
+const canvas=document.getElementById('office');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xeaf0f8);scene.fog=new THREE.Fog(0xeaf0f8,22,48);
+const camera=new THREE.PerspectiveCamera(37,1,.1,100);camera.position.set(19,23,27);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,4,0);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=14;controls.maxDistance=48;
+scene.add(new THREE.HemisphereLight(0xffffff,0x9ba9bc,2.1));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-7,14,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-18;sun.shadow.camera.right=18;sun.shadow.camera.top=18;sun.shadow.camera.bottom=-18;scene.add(sun);
+const mat=(color,roughness=.82)=>new THREE.MeshStandardMaterial({color,roughness});const floorMat=mat(0xf3ead8),wallMat=mat(0xfaf8f1),navyMat=mat(0x143890),goldMat=mat(0xd6a62b),glassMat=new THREE.MeshStandardMaterial({color:0x9eb8d4,transparent:true,opacity:.25,roughness:.25});
+const office=new THREE.Group();scene.add(office);
+function box(parent,x,y,z,w,h,d,material,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m}
+box(office,0,-.25,4,24,.45,24,floorMat);box(office,0,-.02,-8,24,.15,.2,wallMat);box(office,-12,1,4,.2,2,24,wallMat);box(office,12,1,4,.2,2,24,wallMat);box(office,0,1,16,24,2,.2,wallMat);
+// Floor grid and rugs
+const grid=new THREE.GridHelper(24,24,0xd7d1c5,0xe5dfd3);grid.position.set(0,-.01,4);office.add(grid);
+function rug(x,z,w,d,color=0xe6edf6){const r=box(office,x,.015,z,w,.025,d,mat(color),false);return r}
+rug(-5,-3.5,5.8,4.5,0xe7edf7);rug(1,-3.5,5.8,4.5,0xf1e7d7);rug(6,2.6,5,4,0xe7edf7);rug(-2.2,3.1,5,3.6,0xf1e7d7);
+// Zone signs
+function sign(text,x,z,color=0x143890){const g=new THREE.Group();const board=box(g,0,0,0,2.2,.48,.09,mat(color));const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.font='bold 36px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,64);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const label=new THREE.Mesh(new THREE.PlaneGeometry(2.1,.42),new THREE.MeshBasicMaterial({map:tex,transparent:true}));label.position.z=.052;g.add(label);g.position.set(x,2.0,z);office.add(g)}
+sign('EXECUTIVE HQ',-5,-6.7);sign('CREATIVE STUDIO',1,-6.7,0x2453a6);sign('BUSINESS SUPPORT',6,5.9,0x2453a6);sign('RESEARCH & QUALITY',-6,5.9,0x2453a6);
+// Glass partitions
+function partition(x,z,w,d){const p=box(office,x,.8,z,w,1.6,d,glassMat,false);p.material.side=THREE.DoubleSide;}
+partition(-2.2,-1.4,.08,4.4);partition(3.7,-1.4,.08,4.4);partition(-5.3,1.2,3.8,.08);partition(5.8,1.2,3.8,.08);
+// desks
+const deskMat=mat(0x9a7657),chairMat=mat(0x263a5b),screenMat=mat(0x1c2d49),plantMat=mat(0x4e956e);
+const deskPositions={hq:[-5.8,-3.8],research:[[-6.5,2.9],[-6.5,4.6]],marketing:[-1.2,-3.7],creative:[[1.2,-3.7],[3.2,-3.7],[1.2,-1.2],[3.2,-1.2]],growth:[5.9,-3.5],support:[[5.5,2.3],[7.3,2.3],[5.5,4.3],[7.3,4.3]]};
+function makeDesk(x,z){const g=new THREE.Group();box(g,0,.55,0,1.35,.12,.72,deskMat);box(g,0,.28,0,.09,.52,.09,deskMat);box(g,-.57,.28,0,.07,.52,.07,deskMat);box(g,.57,.28,0,.07,.52,.07,deskMat);box(g,0,.98,-.2,.53,.36,.055,screenMat);box(g,0,.78,.05,.48,.025,.24,mat(0xe7eaf0));box(g,-.85,.36,.18,.4,.65,.4,chairMat);box(g,-.85,.09,.18,.48,.12,.48,chairMat);g.position.set(x,0,z);office.add(g);return g}
+const positions={};function addPos(code,zone,index){let list=deskPositions[zone];if(Array.isArray(list[0]))return list[index%list.length];return list}
+const zoneIndex={};roster.forEach(a=>{zoneIndex[a.zone]=(zoneIndex[a.zone]||0);const pos=addPos(a.code,a.zone,zoneIndex[a.zone]++);positions[a.code]=pos;makeDesk(pos[0],pos[1]);});
+// Founder office / meeting table
+rug(-5.7,1.4,3.2,2.3,0xe2e9f4);box(office,-5.7,.5,1.4,2.2,.12,1.1,deskMat);for(let i=0;i<4;i++){const x=-6.8+(i%2)*2.2,z=.7+Math.floor(i/2)*1.4;box(office,x,.25,z,.45,.45,.45,chairMat)}
+// Additional shared facilities: prayer room, meeting, lounge, dining, rest and games.
+const roomWall=mat(0xfaf8f1),roomAccent=mat(0x2453a6),softBlue=mat(0xdfe9f7),wood=mat(0x987453),fabric=mat(0x637d9f),screenDark=mat(0x101c32),greenMat=mat(0x3d956e);
+function roomShell(name,x,z,w,d,accent=0x2453a6){
+  rug(x,z,w,d,0xf1eee6);
+  // low glass partitions keep the floor plan visible from the isometric camera
+  box(office,x-w/2,.72,z,w,1.44,.09,glassMat,false);
+  box(office,x+w/2,.72,z,w,1.44,.09,glassMat,false);
+  box(office,x,.72,z+d/2,.09,1.44,d,glassMat,false);
+  box(office,x,.72,z-d/2,.09,1.44,d,glassMat,false);
+  sign(name,x,z-d/2+.18,accent);
+}
+function addChair(x,z,rotation=0){const g=new THREE.Group();box(g,0,.42,0,.42,.12,.42,chairMat);box(g,0,.68,-.17,.42,.48,.1,chairMat);g.position.set(x,0,z);g.rotation.y=rotation;office.add(g);return g}
+function addTable(x,z,w=1.8,d=.85){const g=new THREE.Group();box(g,0,.62,0,w,.12,d,wood);for(const dx of [-w*.42,w*.42])for(const dz of [-d*.36,d*.36])box(g,dx,.3,dz,.09,.58,.09,wood);g.position.set(x,0,z);office.add(g);return g}
+// Musholla: prayer mats arranged in rows; qibla direction must be configured for the actual site before production use.
+roomShell('MUSHOLLA',-8,8.6,7.1,4.8,0x143890);
+const matPrayer=mat(0x2f6597),matPrayerGold=mat(0xd6c078);
+for(let row=0;row<2;row++)for(let col=0;col<7;col++){
+  const x=-10.65+col*.78,z=7.25+row*1.55;
+  box(office,x,.055,z,.55,.035,1.08,matPrayer,false);
+  box(office,x,.078,z-.38,.38,.018,.035,matPrayerGold,false);
+}
+box(office,-8,.32,6.35,1.1,.62,.12,wood);box(office,-8,.72,6.29,.78,.18,.05,matPrayerGold,false);
+// Meeting room: conference table, chairs and presentation display.
+roomShell('MEETING ROOM',0,8.6,5.6,4.8,0x2453a6);addTable(0,8.65,2.7,1.15);
+for(let i=0;i<4;i++){addChair(-1.75+i*1.16,7.65,0);addChair(-1.75+i*1.16,9.62,Math.PI)}
+box(office,0,1.35,6.35,2.2,1.15,.12,screenDark);box(office,0,1.35,6.27,1.95,.88,.025,navyMat,false);
+// Relaxed work lounge with sofas and low coffee table.
+roomShell('WORK LOUNGE',6.8,8.6,5.8,4.8,0x537d9e);
+for(const x of [5.1,8.5]){box(office,x,.35,7.55,1.5,.55,.72,fabric);box(office,x,.68,7.25,1.5,.2,.18,fabric)}
+addTable(6.8,9.25,1.4,.65);plant(9.1,9.8);
+// Dining area: communal table, seats and serving counter.
+roomShell('DINING AREA',-8,13.65,7.1,4.5,0xb7791f);addTable(-8,13.6,3.4,1.15);
+for(let i=0;i<4;i++){addChair(-9.3+i*.87,12.65,0);addChair(-9.3+i*.87,14.55,Math.PI)}
+box(office,-8,1,15.45,3.9,.65,.65,wood);box(office,-8,1.36,15.1,3.5,.06,.06,mat(0xe9e2d5));
+// Rest room with exactly two bunk beds (two frames, each with upper and lower bunks).
+roomShell('REST ROOM',0,13.65,5.6,4.5,0x537d9e);
+function bunkBed(x,z){const g=new THREE.Group();for(const y of [.48,1.45]){box(g,0,y,0,1.55,.12,.78,wood);box(g,0,y+.12,0,1.38,.12,.64,mat(0xf0e8da));box(g,-.72,y+.28,0,.08,.42,.78,wood);box(g,.72,y+.28,0,.08,.42,.78,wood)}for(const dx of [-.72,.72])for(const dz of [-.34,.34])box(g,dx,1,dz,.08,1.95,.08,wood);g.position.set(x,0,z);office.add(g)}
+bunkBed(-1.15,13.55);bunkBed(1.15,13.55);
+// Console gaming room with couch, large display and two controller stations.
+roomShell('GAMES ROOM',6.8,13.65,5.8,4.5,0x9b6a9e);
+box(office,6.8,.55,11.85,2.5,1.1,.18,screenDark);box(office,6.8,.56,11.74,2.25,.85,.025,mat(0x243b72),false);
+box(office,6.8,.45,14.45,2.6,.65,.85,fabric);box(office,6.8,.82,14.1,2.6,.22,.18,fabric);
+for(const x of [5.6,8]){box(office,x,.32,12.9,.55,.12,.35,screenDark);box(office,x,.43,12.9,.28,.08,.18,mat(0xd6a62b))}
+// Room targets are used only for navigation/visual routine; they do not authorize backend actions.
+const roomTargets={prayer:[-8,8.6],meeting:[0,8.6],lounge:[6.8,8.6],dining:[-8,13.65],rest:[0,13.65],games:[6.8,13.65]};
+const prayerSpots=[];for(let row=0;row<2;row++)for(let col=0;col<7;col++)prayerSpots.push([-10.65+col*.78,7.25+row*1.55]);
+
+// Plants
+function plant(x,z){const g=new THREE.Group();const pot= new THREE.Mesh(new THREE.CylinderGeometry(.18,.23,.32,12),mat(0xb77a53));pot.position.y=.16;g.add(pot);for(let i=0;i<5;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.11,.75,7),plantMat);leaf.position.set(Math.sin(i*1.25)*.17,.65,Math.cos(i*1.25)*.17);leaf.rotation.z=(i-2)*.17;g.add(leaf)}g.position.set(x,0,z);office.add(g)}plant(-8,-5);plant(8,-5);plant(-8,5);plant(8,5);plant(0,5.6);
+// Lego-like avatars, intentionally stylized and not realistic
+const avatarObjects=[];function makeAvatar(agent,index){const group=new THREE.Group();const bodyMat=mat(agent.color),skin=mat(agent.gender==='Female'?0xe9b99a:0xd9a47e),legMat=mat(0x263c61),hairMat=mat(agent.gender==='Female'?0x342a31:0x282b31);const body=box(group,0,.88,0,.43,.48,.27,bodyMat);const head=new THREE.Mesh(new THREE.BoxGeometry(.39,.39,.39),skin);head.position.y=1.35;head.castShadow=true;group.add(head);const hair=box(group,0,1.57,0,.4,.11,.4,hairMat);const eyeMat=new THREE.MeshBasicMaterial({color:0x172033});box(group,-.09,1.39,.201,.035,.035,.015,eyeMat,false);box(group,.09,1.39,.201,.035,.035,.015,eyeMat,false);const legs=box(group,0,.35,0,.38,.3,.25,legMat);legs.position.x=0;const footL=box(group,-.12,.16,.08,.16,.12,.27,legMat),footR=box(group,.12,.16,.08,.16,.12,.27,legMat);const armL=box(group,-.29,.9,0,.13,.43,.15,skin),armR=box(group,.29,.9,0,.13,.43,.15,skin);armL.rotation.z=-.12;armR.rotation.z=.12;
+const badgeCanvas=document.createElement('canvas');badgeCanvas.width=256;badgeCanvas.height=72;const c=badgeCanvas.getContext('2d');c.fillStyle='#102650';c.roundRect(2,2,252,68,16);c.fill();c.fillStyle='#fff';c.font='bold  thirtypx Arial'.replace(' thirty','30');c.textAlign='center';c.textBaseline='middle';c.fillText(agent.name,128,36);const tex=new THREE.CanvasTexture(badgeCanvas);tex.colorSpace=THREE.SRGBColorSpace;const label=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));label.position.y=2.0;label.scale.set(1.15,.32,1);group.add(label);
+const p=positions[agent.code];group.position.set(p[0],0,p[1]+.78);group.userData={agent,baseY:0,phase:index*.7,home:new THREE.Vector3(p[0],0,p[1]+.78),target:new THREE.Vector3(p[0],0,p[1]+.78),moving:false};group.traverse(o=>{if(o.isMesh)o.userData.agent=agent});office.add(group);avatarObjects.push(group);return group}
+roster.forEach(makeAvatar);
+// Add CEO founder marker and meeting room
+const founder= new THREE.Group();const founderMat=mat(0xd6a62b);box(founder,0,.65,0,.65,.7,.5,founderMat);const fhead=new THREE.Mesh(new THREE.BoxGeometry(.48,.48,.48),skinDummy());fhead.position.y=1.25;founder.add(fhead);founder.position.set(-8,.0,0);office.add(founder);function skinDummy(){return mat(0xe7b99a)}
+function focusRoom(key){const p=roomTargets[key];if(!p)return;controls.target.set(p[0],.4,p[1]);camera.position.set(p[0]+10,13,p[1]+12);controls.update();const names={prayer:'Musholla',meeting:'Meeting Room',lounge:'Work Lounge',dining:'Dining Area',rest:'Rest Room',games:'Games Room'};showToast(names[key]+' dibuka');}
+document.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>focusRoom(b.dataset.room)));
+function moveAvatarTo(obj,x,z){obj.userData.target.set(x,0,z);obj.userData.moving=true;}
+function returnAgentsToDesks(){avatarObjects.forEach(a=>moveAvatarTo(a,a.userData.home.x,a.userData.home.z));}
+function startPrayerRoutine(){const mode=document.getElementById('prayerMode').value;if(mode==='off')return;avatarObjects.forEach((a,i)=>{let spot;if(mode==='jamaah'){const row=Math.floor(i/7),col=i%7;spot=[-10.65+col*.78,7.25+row*1.55];moveAvatarTo(a,spot[0],spot[1]);}else{spot=prayerSpots[i%prayerSpots.length];setTimeout(()=>moveAvatarTo(a,spot[0],spot[1]),i*650);}});showToast(mode==='jamaah'?'Simulasi avatar menuju musholla berjamaah':'Simulasi avatar menuju area sholat masing-masing');setTimeout(returnAgentsToDesks,8*60*1000);}
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=roster[0];let selectedAvatar=avatarObjects[0];let isDown=false,lastX=0,lastY=0;
+function selectAgent(agent){selected=agent;selectedAvatar=avatarObjects.find(o=>o.userData.agent.code===agent.code);renderDetail();document.querySelectorAll('.agent-row').forEach(el=>el.classList.toggle('selected',el.dataset.code===agent.code));controls.target.set(selectedAvatar.position.x,.6,selectedAvatar.position.z);showToast(agent.name+' dipilih · '+agent.dept)}
+function renderDetail(){const a=selected;document.getElementById('agentDetail').innerHTML=`<div class="detail-top"><div class="detail-avatar">${a.name.slice(0,2)}</div><div><h4>${a.name}</h4><p>${a.role}</p></div></div><div class="detail-grid"><div class="detail-cell"><span>Department</span><b>${a.dept}</b></div><div class="detail-cell"><span>Runtime</span><b>Prototype only</b></div><div class="detail-cell"><span>Authority</span><b>Scoped permissions</b></div><div class="detail-cell"><span>Financial actions</span><b>Not permitted</b></div></div><div class="action-row"><button id="instructBtn">Instruksi via Sophia</button><button id="profileBtn">Profil agent</button></div><p class="footnote">Profil ini menampilkan roster resmi. Data operasional dan permission live belum tersambung.</p>`;document.getElementById('instructBtn').onclick=()=>document.getElementById('instructionModal').classList.add('show');document.getElementById('profileBtn').onclick=()=>showToast('Profil '+a.name+' · detail backend belum diintegrasikan')}
+function renderRoster(){const el=document.getElementById('agentList');el.innerHTML='';roster.forEach(a=>{const row=document.createElement('div');row.className='agent-row';row.dataset.code=a.code;row.innerHTML=`<div class="avatar-mini">${a.name.slice(0,2)}</div><div><div class="agent-name">${a.name}</div><div class="agent-role">${a.role}</div></div><span class="status" data-agent-status="${a.code}">● Ready</span>`;row.onclick=()=>selectAgent(a);el.appendChild(row)})}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2100)}
+function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();renderRoster();renderDetail();
+canvas.addEventListener('pointerup',e=>{const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(avatarObjects,true);if(hits.length){let obj=hits[0].object;while(obj&&!obj.userData.agent)obj=obj.parent;if(obj?.userData.agent)selectAgent(obj.userData.agent)}});
+document.getElementById('resetView').onclick=()=>{camera.position.set(19,23,27);controls.target.set(0,4,0);controls.update();showToast('Tampilan kantor direset')};document.getElementById('meetingBtn').onclick=()=>focusRoom('meeting');
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const n=b.dataset.nav;if(n==='office')showToast('Virtual Office');else if(n==='agents')showToast('Agent Directory · pilih agent di panel kanan');else if(n==='approvals')showToast('Approval Center · keputusan hanya oleh Archon');else showToast(b.innerText+' · modul dijadwalkan pada fase integrasi')});
+document.getElementById('cancelModal').onclick=()=>document.getElementById('instructionModal').classList.remove('show');document.getElementById('sendInstruction').onclick=()=>{const v=document.getElementById('instructionText').value.trim();if(!v){showToast('Tulis instruksi terlebih dahulu');return}document.getElementById('instructionModal').classList.remove('show');document.getElementById('instructionText').value='';showToast('Draft instruksi tersimpan hanya di tampilan demo; belum dikirim ke Sophia')};
+// Local prayer-time schedule: browser geolocation first, manual city fallback. Method 20 = Kemenag Indonesia.
+const prayerNames=['Fajr','Dhuhr','Asr','Maghrib','Isha'];let prayerSchedule=null,prayerLocationLabel='';let firedPrayerKey='';let activeTimeZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jakarta';let lastGeo=null;let lastCity='';
+function dateStampInZone(zone){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date());const v={};parts.forEach(p=>v[p.type]=p.value);return `${v.day}-${v.month}-${v.year}`;}
+function renderPrayerTimes(data,label,zone=activeTimeZone){prayerSchedule=data;prayerLocationLabel=label;activeTimeZone=zone||activeTimeZone;document.getElementById('prayerLocation').textContent=label+' · '+activeTimeZone;const keys=['Fajr','Dhuhr','Asr','Maghrib','Isha'];const names=['Subuh','Dzuhur','Ashar','Maghrib','Isya'];document.getElementById('prayerTimes').innerHTML=keys.map((k,i)=>`<div class="prayer-time"><b>${names[i]}</b><span>${String(data[k]||'--:--').slice(0,5)}</span></div>`).join('');document.getElementById('prayerStatus').textContent='Jadwal metode Kementerian Agama RI. Periksa kembali jadwal resmi setempat.';}
+async function loadPrayerByCoords(lat,lon,label){const stamp=dateStampInZone(activeTimeZone);const url=`https://api.aladhan.com/v1/timings/${stamp}?latitude=${lat}&longitude=${lon}&method=20&timezonestring=${encodeURIComponent(activeTimeZone)}`;const res=await fetch(url);if(!res.ok)throw new Error('Layanan jadwal sholat tidak tersedia');const json=await res.json();if(json.code!==200)throw new Error('Jadwal sholat tidak dapat dibaca');renderPrayerTimes(json.data.timings,label||json.data.meta.timezone||'Lokasi perangkat',json.data.meta.timezone||activeTimeZone);}
+async function useBrowserLocation(){const status=document.getElementById('prayerStatus');if(!navigator.geolocation){status.textContent='Geolocation tidak didukung. Masukkan nama kota.';return}status.textContent='Meminta izin lokasi perangkat…';navigator.geolocation.getCurrentPosition(async pos=>{lastGeo={lat:pos.coords.latitude,lon:pos.coords.longitude};try{await loadPrayerByCoords(pos.coords.latitude,pos.coords.longitude,'Lokasi perangkat')}catch(e){status.textContent=e.message+'; masukkan kota secara manual.'}},()=>{status.textContent='Izin lokasi tidak diberikan. Masukkan kota secara manual.'},{enableHighAccuracy:false,timeout:12000,maximumAge:3600000});}
+async function useManualCity(){const city=document.getElementById('prayerCity').value.trim();if(!city){showToast('Masukkan nama kota terlebih dahulu');return}const status=document.getElementById('prayerStatus');status.textContent='Mengambil jadwal untuk '+city+'…';try{const stamp=dateStampInZone(activeTimeZone);const url=`https://api.aladhan.com/v1/timingsByCity/${stamp}?city=${encodeURIComponent(city)}&country=Indonesia&method=20`;lastCity=city;const res=await fetch(url);if(!res.ok)throw new Error('Layanan jadwal sholat tidak tersedia');const json=await res.json();if(json.code!==200)throw new Error('Kota tidak ditemukan');renderPrayerTimes(json.data.timings,city+', Indonesia',json.data.meta.timezone||activeTimeZone)}catch(e){status.textContent=e.message+'. Periksa ejaan kota atau coba lokasi perangkat.'}}
+document.getElementById('useMyLocation').onclick=useBrowserLocation;document.getElementById('setPrayerCity').onclick=useManualCity;useBrowserLocation();
+function checkPrayerWindow(){if(!prayerSchedule)return;const now=new Date(),current=new Intl.DateTimeFormat('en-GB',{timeZone:activeTimeZone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now),localDay=new Intl.DateTimeFormat('en-CA',{timeZone:activeTimeZone,year:'numeric',month:'2-digit',day:'2-digit'}).format(now);const entries=[['Fajr','Subuh'],['Dhuhr','Dzuhur'],['Asr','Ashar'],['Maghrib','Maghrib'],['Isha','Isya']];for(const [key,name] of entries){const t=String(prayerSchedule[key]||'').slice(0,5);const eventKey=localDay+'-'+key;if(t===current&&firedPrayerKey!==eventKey){firedPrayerKey=eventKey;document.getElementById('prayerStatus').textContent='Waktu '+name+' telah masuk. Menjalankan simulasi rutinitas avatar.';startPrayerRoutine();break;}}}
+setInterval(checkPrayerWindow,15000);setInterval(()=>{if(lastGeo)loadPrayerByCoords(lastGeo.lat,lastGeo.lon,'Lokasi perangkat').catch(()=>{});else if(lastCity)useManualCity();},6*60*60*1000);
+
+// TOUROS Runtime Bridge v1 — read-only polling from the local simulation API.
+// This bridge never approves proposals, publishes content, sends messages, or performs financial actions.
+const RUNTIME_API = 'http://127.0.0.1:8091';
+const runtimeAgentState = new Map();
+const runtimeSeenEvents = new Set();
+let runtimeConnected = false;
+function runtimeStatusLabel(status){
+  return ({assigned:'Assigned',in_progress:'Working',review:'Review',blocked:'Blocked',completed:'Completed'})[status] || status || 'Ready';
+}
+function runtimeTargetFor(code, status){
+  const a=avatarObjects.find(x=>x.userData.agent.code===code); if(!a) return;
+  const home=a.userData.home;
+  // Small, visible movements around each assigned desk; review/blocked avatars move to the review zone.
+  if(status==='in_progress') moveAvatarTo(a, home.x + (code.charCodeAt(0)%2 ? 1.0 : -1.0), home.z + 0.7);
+  else if(status==='review') moveAvatarTo(a, -0.5 + (code.charCodeAt(0)%5)*0.65, -1.5 + (code.charCodeAt(1)%4)*0.55);
+  else if(status==='blocked') moveAvatarTo(a, 1.8, -2.0);
+  else moveAvatarTo(a, home.x, home.z);
+}
+function renderRuntimeFeed(events){
+  const feed=document.getElementById('feed'); if(!feed) return;
+  const recent=(events||[]).slice(-12).reverse();
+  if(!recent.length) return;
+  const rows=recent.map(e=>{
+    const who=(e.agent_code||'SYSTEM').replace(/[&<>"']/g,'');
+    const kind=(e.event_type||'event').replace(/[&<>"']/g,'');
+    const when=e.timestamp?new Date(e.timestamp).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'';
+    return `<div class="feed-item"><i class="feed-dot"></i><div><b>${who} · ${kind}</b><br/><span>${when}</span></div></div>`;
+  }).join('');
+  feed.innerHTML=rows;
+}
+async function refreshRuntimeBridge(){
+  const pill=document.getElementById('runtimeConnection');
+  try{
+    const [healthRes,tasksRes,eventsRes]=await Promise.all([
+      fetch(`${RUNTIME_API}/health`,{cache:'no-store'}),
+      fetch(`${RUNTIME_API}/tasks`,{cache:'no-store'}),
+      fetch(`${RUNTIME_API}/events?limit=100`,{cache:'no-store'})
+    ]);
+    if(!healthRes.ok||!tasksRes.ok||!eventsRes.ok) throw new Error('HTTP '+[healthRes.status,tasksRes.status,eventsRes.status].join('/'));
+    const health=await healthRes.json(), tasksData=await tasksRes.json(), eventsData=await eventsRes.json();
+    if(health.mode!=='simulation') throw new Error('Mode runtime bukan simulasi');
+    runtimeConnected=true;
+    if(pill) pill.innerHTML='<i class="online-dot"></i>Runtime: tersambung · SIMULASI';
+    const tasks=tasksData.tasks||[];
+    const latestByAgent=new Map();
+    for(const task of tasks){
+      const code=task.assigned_agent||task.requested_agent;
+      if(!code) continue;
+      const prev=latestByAgent.get(code);
+      if(!prev || String(task.created_at||'')>String(prev.created_at||'')) latestByAgent.set(code,task);
+    }
+    for(const agent of roster){
+      const task=latestByAgent.get(agent.code);
+      const status=task?.status||'ready';
+      runtimeAgentState.set(agent.code,{status,task});
+      const statusEl=document.querySelector(`[data-agent-status="${agent.code}"]`);
+      if(statusEl) statusEl.textContent='● '+runtimeStatusLabel(status);
+      runtimeTargetFor(agent.code,status);
+    }
+    const events=eventsData.events||[];
+    for(const e of events){ if(e.event_id) runtimeSeenEvents.add(e.event_id); }
+    renderRuntimeFeed(events);
+    const foot=document.querySelector('.footnote');
+    if(foot) foot.textContent=`Runtime simulasi aktif · ${tasks.length} tugas terpantau · ${runtimeSeenEvents.size} event terbaca. Tidak terhubung ke produksi.`;
+    if(selected){
+      const state=runtimeAgentState.get(selected.code);
+      const detail=document.getElementById('agentDetail');
+      if(detail && state){ const runtimeCell=[...detail.querySelectorAll('.detail-cell')].find(x=>x.querySelector('span')?.textContent==='Runtime'); if(runtimeCell) runtimeCell.querySelector('b').textContent=runtimeStatusLabel(state.status); }
+    }
+  }catch(err){
+    runtimeConnected=false;
+    if(pill) pill.innerHTML='<i class="online-dot"></i>Runtime: offline';
+  }
+}
+refreshRuntimeBridge();
+setInterval(refreshRuntimeBridge,2000);
+
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();avatarObjects.forEach((a,i)=>{const u=a.userData;if(u.moving){a.position.x+=(u.target.x-a.position.x)*.035;a.position.z+=(u.target.z-a.position.z)*.035;if(Math.hypot(u.target.x-a.position.x,u.target.z-a.position.z)<.06){a.position.x=u.target.x;a.position.z=u.target.z;u.moving=false;}}a.position.y=.025+Math.sin(t*1.4+u.phase)*.018});controls.update();renderer.render(scene,camera)}animate();
+</script>
+</body>
+</html>

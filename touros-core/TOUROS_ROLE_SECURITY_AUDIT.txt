@@ -1,0 +1,53 @@
+TOUROS DATABASE ROLE SECURITY AUDIT
+Generated: 2026-12-09T10:20:37.0098208+07:00
+
+==========================================
+FILE: \database\migrations\001_core.sql
+==========================================
+[LINE 105] -- Tenant membership helper. SECURITY DEFINER avoids recursive RLS evaluation.
+[LINE 110] security definer
+[LINE 119] revoke all on function public.is_tenant_member(uuid) from public;
+[LINE 120] grant execute on function public.is_tenant_member(uuid) to authenticated;
+[LINE 131] for select to authenticated using (public.is_tenant_member(id));
+[LINE 134] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 136] -- Agent catalog is global read-only to authenticated users in this initial edition.
+[LINE 137] create policy "authenticated can read agent catalog" on public.agents
+[LINE 138] for select to authenticated using (true);
+[LINE 141] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 143] for insert to authenticated with check (public.is_tenant_member(tenant_id));
+[LINE 145] for update to authenticated using (public.is_tenant_member(tenant_id))
+[LINE 149] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 151] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 153] for select to authenticated using (public.is_tenant_member(tenant_id));
+
+==========================================
+FILE: \database\migrations\002_seed_agents.sql
+==========================================
+[LINE 49] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 51] for insert to authenticated with check (public.is_tenant_member(tenant_id));
+
+==========================================
+FILE: \database\migrations\004_kpi_framework.sql
+==========================================
+[LINE 73] create policy "authenticated can read KPI definitions" on public.kpi_definitions
+[LINE 74] for select to authenticated using (true);
+[LINE 76] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 78] for select to authenticated using (public.is_tenant_member(tenant_id));
+
+==========================================
+FILE: \apps\api\app\config.py
+==========================================
+[LINE 8] database_url: str | None = None
+[LINE 11] supabase_jwt_audience: str = "authenticated"
+
+==========================================
+FILE: \apps\api\app\db.py
+==========================================
+[LINE 7] if not settings.database_url:
+[LINE 8] raise RuntimeError("DATABASE_URL is not configured")
+[LINE 9] with psycopg.connect(settings.database_url, connect_timeout=5) as conn:
+
+==========================================
+FILE: \.env.example
+==========================================
+[LINE 5] DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@db.YOUR_PROJECT.supabase.co:5432/postgres

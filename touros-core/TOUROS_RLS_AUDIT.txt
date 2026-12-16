@@ -1,0 +1,77 @@
+TOUROS AI TEAM - RLS AUDIT
+Generated: 2026-12-09T10:17:32.2593402+07:00
+
+==========================================
+FILE: 001_core.sql
+==========================================
+[LINE 14]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 18]   primary key (tenant_id, user_id)
+[LINE 38]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 54] create index if not exists tasks_tenant_status_idx on public.tasks(tenant_id, status, created_at desc);
+[LINE 59]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 79]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 92]   tenant_id uuid references public.tenants(id) on delete cascade,
+[LINE 103] create index if not exists audit_events_tenant_created_idx on public.audit_events(tenant_id, created_at desc);
+[LINE 105] -- Tenant membership helper. SECURITY DEFINER avoids recursive RLS evaluation.
+[LINE 106] create or replace function public.is_tenant_member(target_tenant uuid)
+[LINE 110] security definer
+[LINE 111] set search_path = public
+[LINE 115]     where tm.tenant_id = target_tenant and tm.user_id = auth.uid()
+[LINE 119] revoke all on function public.is_tenant_member(uuid) from public;
+[LINE 120] grant execute on function public.is_tenant_member(uuid) to authenticated;
+[LINE 122] alter table public.tenants enable row level security;
+[LINE 123] alter table public.tenant_members enable row level security;
+[LINE 124] alter table public.agents enable row level security;
+[LINE 125] alter table public.tasks enable row level security;
+[LINE 126] alter table public.agent_runs enable row level security;
+[LINE 127] alter table public.approvals enable row level security;
+[LINE 128] alter table public.audit_events enable row level security;
+[LINE 130] create policy "members can read own tenants" on public.tenants
+[LINE 131] for select to authenticated using (public.is_tenant_member(id));
+[LINE 133] create policy "members can read tenant membership" on public.tenant_members
+[LINE 134] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 137] create policy "authenticated can read agent catalog" on public.agents
+[LINE 140] create policy "members can read tenant tasks" on public.tasks
+[LINE 141] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 142] create policy "members can create tenant tasks" on public.tasks
+[LINE 143] for insert to authenticated with check (public.is_tenant_member(tenant_id));
+[LINE 144] create policy "members can update tenant tasks" on public.tasks
+[LINE 145] for update to authenticated using (public.is_tenant_member(tenant_id))
+[LINE 146] with check (public.is_tenant_member(tenant_id));
+[LINE 148] create policy "members can read tenant runs" on public.agent_runs
+[LINE 149] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 150] create policy "members can read tenant approvals" on public.approvals
+[LINE 151] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 152] create policy "members can read tenant audit" on public.audit_events
+[LINE 153] for select to authenticated using (public.is_tenant_member(tenant_id));
+
+==========================================
+FILE: 002_seed_agents.sql
+==========================================
+[LINE 30]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 47] alter table public.content_items enable row level security;
+[LINE 48] create policy "members can read tenant content" on public.content_items
+[LINE 49] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 50] create policy "members can create tenant content" on public.content_items
+[LINE 51] for insert to authenticated with check (public.is_tenant_member(tenant_id));
+
+==========================================
+FILE: 003_touros_approved_roster.sql
+==========================================
+
+==========================================
+FILE: 004_kpi_framework.sql
+==========================================
+[LINE 26]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 38]   unique (tenant_id, kpi_definition_id, period_start, period_end)
+[LINE 43]   tenant_id uuid not null references public.tenants(id) on delete cascade,
+[LINE 63]   on public.kpi_baselines(tenant_id, period_start desc);
+[LINE 65]   on public.kpi_observations(tenant_id, period_start desc);
+[LINE 69] alter table public.kpi_definitions enable row level security;
+[LINE 70] alter table public.kpi_baselines enable row level security;
+[LINE 71] alter table public.kpi_observations enable row level security;
+[LINE 73] create policy "authenticated can read KPI definitions" on public.kpi_definitions
+[LINE 75] create policy "tenant members can read KPI baselines" on public.kpi_baselines
+[LINE 76] for select to authenticated using (public.is_tenant_member(tenant_id));
+[LINE 77] create policy "tenant members can read KPI observations" on public.kpi_observations
+[LINE 78] for select to authenticated using (public.is_tenant_member(tenant_id));
